@@ -1278,9 +1278,8 @@ button {
 }
 
 .timeline-item {
-  position: sticky;
-  top: calc(var(--header-height) + 16px + (var(--stack-idx, 0) * 14px));
-  z-index: calc(1 + var(--stack-idx, 0));
+  position: relative;
+  z-index: calc(5 - var(--stack-idx, 0));
   background-color: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
@@ -1288,8 +1287,8 @@ button {
   margin-bottom: 22px;
   box-shadow: 0 8px 24px rgba(22, 36, 33, 0.08);
   transform-origin: center top;
-  transition: transform 0.12s linear, opacity 0.12s linear, border-color var(--transition);
-  will-change: transform, opacity;
+  transition: transform 0.08s linear, border-color var(--transition);
+  will-change: transform;
 }
 
 [data-theme="dark"] .timeline-item {
