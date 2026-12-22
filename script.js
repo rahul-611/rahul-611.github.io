@@ -732,38 +732,58 @@
   }
 
   /* ========================================================================
-     14b. Sticky-Stacking & Unstacking Experience Deck
+     14b. Stacked-First, Slow-Unstacking Experience Deck (Scroll Down)
      ======================================================================== */
+  var timelineEl = document.querySelector('.timeline');
   var timelineItems = Array.prototype.slice.call(document.querySelectorAll('.timeline-item'));
   var stackTicking = false;
 
   function updateExperienceStack() {
     stackTicking = false;
-    if (prefersReducedMotion || timelineItems.length < 2) return;
+    if (!timelineEl || timelineItems.length < 2) return;
 
-    for (var i = 0; i < timelineItems.length; i++) {
+    if (prefersReducedMotion) {
+      timelineItems.forEach(function (item) {
+        item.style.transform = '';
+      });
+      return;
+    }
+
+    var viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
+    var timelineRect = timelineEl.getBoundingClientRect();
+    var startTrigger = viewportH * 0.72;
+    var unstackRange = Math.max(460, Math.min(760, timelineEl.offsetHeight * 0.65));
+    var globalProgress = Math.max(0, Math.min(1, (startTrigger - timelineRect.top) / unstackRange));
+
+    var baseTop = timelineItems[0].offsetTop;
+    var peekStep = window.innerWidth <= 768 ? 9 : 13;
+    var totalCards = timelineItems.length;
+
+    for (var i = 0; i < totalCards; i++) {
       var item = timelineItems[i];
-      if (i === timelineItems.length - 1) {
-        item.style.transform = 'scale(1)';
-        item.style.opacity = '1';
+      if (i === 0) {
+        item.style.transform = 'translate3d(0, 0, 0) scale(1)';
         continue;
       }
 
-      var currentRect = item.getBoundingClientRect();
-      var nextRect = timelineItems[i + 1].getBoundingClientRect();
-      var stickyTop = parseFloat(window.getComputedStyle(item).top) || 88;
-      var overlapDist = Math.max(0, (stickyTop + currentRect.height * 0.65) - nextRect.top);
-      var maxDist = Math.max(120, currentRect.height * 0.65);
-      var progress = Math.min(1, overlapDist / maxDist);
+      // Stagger each card so the deck peels open & unstacks slowly from top to bottom
+      var winStart = ((i - 1) / (totalCards - 1)) * 0.48;
+      var winEnd = Math.min(1, winStart + 0.52);
+      var localP = Math.max(0, Math.min(1, (globalProgress - winStart) / (winEnd - winStart)));
+      var easedP = 1 - Math.pow(1 - localP, 2);
 
-      var scale = 1 - progress * 0.04;
-      var opacity = 1 - progress * 0.18;
-      item.style.transform = 'scale(' + scale.toFixed(4) + ')';
-      item.style.opacity = opacity.toFixed(3);
+      var naturalOffset = item.offsetTop - baseTop;
+      var stackedY = -naturalOffset + i * peekStep;
+      var currentY = stackedY * (1 - easedP);
+      var startScale = 1 - i * 0.024;
+      var currentScale = startScale + (1 - startScale) * easedP;
+
+      item.style.transform =
+        'translate3d(0, ' + currentY.toFixed(2) + 'px, 0) scale(' + currentScale.toFixed(4) + ')';
     }
   }
 
-  if (!prefersReducedMotion && timelineItems.length > 1) {
+  if (timelineEl && timelineItems.length > 1) {
     window.addEventListener(
       'scroll',
       function () {
