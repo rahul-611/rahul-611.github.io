@@ -541,4 +541,138 @@
   if (currentYearEl) {
     currentYearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* ========================================================================
+     13. Scroll Progress Bar
+     ======================================================================== */
+  var scrollProgressEl = document.getElementById('scroll-progress');
+  var scrollTicking = false;
+
+  function updateScrollProgress() {
+    scrollTicking = false;
+    if (!scrollProgressEl) return;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+    scrollProgressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+  }
+
+  if (scrollProgressEl) {
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateScrollProgress);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
+  /* ========================================================================
+     14. Scroll-Triggered Staggered Reveal Animations
+     ======================================================================== */
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    var revealTargets = Array.prototype.slice.call(
+      document.querySelectorAll(
+        '.section-header, .section-header-row, .kpi-card, .about-narrative, .progression-card, .award-card, .project-card, .experience-org, .timeline-item, .accordion-wrapper, .edu-card, .stack-card, .contact-card, .composer-card'
+      )
+    );
+
+    if (revealTargets.length > 0) {
+      revealTargets.forEach(function (el, idx) {
+        el.classList.add('reveal-item');
+        el.style.setProperty('--reveal-delay', String((idx % 6) * 55) + 'ms');
+      });
+
+      document.documentElement.classList.add('js-reveal-ready');
+
+      var revealObserver = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -30px 0px', threshold: 0.04 }
+      );
+
+      revealTargets.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    }
+  }
+
+  /* ========================================================================
+     15. Calm Cursor Glow & Card Pointer Highlight (Hover/Fine-Pointer Only)
+     ======================================================================== */
+  var canHoverFine =
+    window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (canHoverFine && !prefersReducedMotion) {
+    var cursorGlowEl = document.getElementById('cursor-glow');
+    var targetX = -999;
+    var targetY = -999;
+    var currentX = -999;
+    var currentY = -999;
+    var glowRafId = null;
+
+    function animateGlow() {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+      if (cursorGlowEl) {
+        cursorGlowEl.style.transform =
+          'translate3d(' + (currentX - 270).toFixed(1) + 'px, ' + (currentY - 270).toFixed(1) + 'px, 0)';
+      }
+      if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+        glowRafId = window.requestAnimationFrame(animateGlow);
+      } else {
+        glowRafId = null;
+      }
+    }
+
+    document.addEventListener(
+      'mousemove',
+      function (e) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (currentX < -500) {
+          currentX = targetX;
+          currentY = targetY;
+        }
+        if (cursorGlowEl && !cursorGlowEl.classList.contains('is-visible')) {
+          cursorGlowEl.classList.add('is-visible');
+        }
+        if (!glowRafId) {
+          glowRafId = window.requestAnimationFrame(animateGlow);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', function () {
+      if (cursorGlowEl) {
+        cursorGlowEl.classList.remove('is-visible');
+      }
+    });
+
+    var glowCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    glowCards.forEach(function (card) {
+      card.addEventListener(
+        'mousemove',
+        function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left).toFixed(1) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top).toFixed(1) + 'px');
+        },
+        { passive: true }
+      );
+    });
+  }
 })();
