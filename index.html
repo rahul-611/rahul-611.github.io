@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rahul Chavan — Manager - Data Analyst, Senior Data Scientist, GenAI & Data Engineering. Turning Enterprise Data & Generative AI into Measurable Revenue Growth." />
+  <meta name="theme-color" content="#F6F8F7" />
+  <meta property="og:title" content="Rahul Chavan | Manager - Data Analyst &amp; Senior Data Scientist" />
+  <meta property="og:description" content="Turning Enterprise Data &amp; Generative AI into Measurable Revenue Growth. 5+ years architecting production LLMs, Snowflake/DBT pipelines, and ML models." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rahul-611.github.io" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D6A5F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='monospace' font-size='26' font-weight='700'%3ERC%3C/text%3E%3C/svg%3E" />
+  <title>Rahul Chavan | Manager - Data Analyst &amp; Senior Data Scientist</title>
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('rc-portfolio-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Rahul Chavan Home">
+        <span class="brand-mark" aria-hidden="true">RC</span>
+        <span class="brand-name">Rahul Chavan</span>
+      </a>
+
+      <ul class="nav-links" id="desktop-nav">
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Case Studies</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#stack" class="nav-link" data-section="stack">Languages &amp; Stack</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Toggle calm dark/light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Case Studies</a></li>
+        <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+        <li><a href="#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="#stack" class="mobile-nav-link">Languages &amp; Stack</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="role-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Manager - Data Analyst &nbsp;|&nbsp; Senior Data Scientist &nbsp;|&nbsp; GenAI &amp; Data Engineering</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Turning Enterprise Data &amp; Generative AI into <span class="accent-text">Measurable Revenue Growth.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Manager &amp; Senior Data Scientist with 5+ years of experience architecting production LLM applications, resilient cloud data pipelines (Snowflake, DBT, AWS), and predictive ML models that accelerate decision-making and product monetization.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Case Studies</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <button type="button" class="btn btn-secondary btn-print" id="print-cv-btn" title="Print or save portfolio as PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect width="12" height="8" x="6" y="14"></rect>
+              </svg>
+              <span>Print / Save CV</span>
+            </button>
+
+            <div class="hero-socials" aria-label="Social profiles">
+              <a
+                href="https://www.linkedin.com/in/rahul-chavan-b7815765/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn"
+                aria-label="Rahul Chavan on LinkedIn"
+                title="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/rahul-611"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn"
+                aria-label="Rahul Chavan on GitHub"
+                title="GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated KPI Count-Up Cards -->
+        <div class="kpi-grid" aria-label="Key quantified impact metrics">
+          <article class="kpi-card">
+            <div class="kpi-value mono">
+              <span class="kpi-counter" data-target="80" data-suffix="%">80%</span>
+            </div>
+            <p class="kpi-label">Faster Ad-Hoc Reporting</p>
+            <span class="kpi-meta">Enterprise LLM &amp; NL-to-SQL</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value mono">
+              <span class="kpi-counter" data-target="95" data-suffix="%">95%</span>
+            </div>
+            <p class="kpi-label">Fewer Pipeline Failures</p>
+            <span class="kpi-meta">Snowflake &amp; DBT Modernization</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value mono">
+              <span class="kpi-counter" data-target="75" data-suffix="%">75%</span>
+            </div>
+            <p class="kpi-label">Less Triage Time</p>
+            <span class="kpi-meta">AI Pipeline Diagnostics</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value mono kpi-highlight">
+              <span class="kpi-counter" data-target="12" data-prefix="+" data-suffix="%">+12%</span>
+            </div>
+            <p class="kpi-label">Ads Team ROI</p>
+            <span class="kpi-meta">Google Meridian Attribution</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value mono kpi-highlight">
+              <span class="kpi-counter" data-target="18" data-prefix="+" data-suffix="%">+18%</span>
+            </div>
+            <p class="kpi-label">Telecalling Conversion</p>
+            <span class="kpi-meta">BERT Audience Targeting</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value mono">
+              <span class="kpi-counter" data-target="5" data-suffix="+ Yrs">5+ Yrs</span>
+              <span class="kpi-divider" aria-hidden="true">/</span>
+              <span class="kpi-counter" data-target="5" data-suffix="x">5x</span>
+            </div>
+            <p class="kpi-label">Experience &amp; Awards</p>
+            <span class="kpi-meta">2 Annual &amp; 3 Quarterly</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Awards Section -->
+    <section id="about" class="section section-alt" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Executive Profile</span>
+          <h2 id="about-heading" class="section-title">About &amp; Recognition</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-narrative card">
+            <p>
+              I am a Manager - Data Analyst and Senior Data Scientist with 5+ years of experience at Ketto Online Ventures, where I progressed from Data Analyst Intern to Manager (promoted October 2026) by consistently bridging enterprise data architecture, machine learning, and production generative AI.
+            </p>
+            <p>
+              My work focuses on two high-leverage pillars: building reliable, self-service data ecosystems (Snowflake, DBT, AWS, Metabase) and deploying practical AI systems (Claude workflows, BERT NLP models, NL-to-SQL chatbots, and internal GPT tools) that eliminate operational bottlenecks and directly lift conversion, retention, and ROI.
+            </p>
+            <p>
+              Recognized with two Annual Rewards &amp; Recognition awards (2023, 2025) and three consecutive Quarterly Excellence Awards (2025–2026), I partner closely with Business, Operations, Marketing, and Engineering leaders to turn complex data streams into clear strategic action.
+            </p>
+          </div>
+
+          <!-- Visual Career Progression Bar -->
+          <div class="progression-card card" aria-label="Career progression at Ketto Online Ventures">
+            <div class="progression-header">
+              <h3>Career Progression at Ketto</h3>
+              <span class="mono progression-span">Dec 2020 — Oct 2026+</span>
+            </div>
+            <ol class="progression-steps">
+              <li class="prog-step">
+                <div class="prog-node" aria-hidden="true">1</div>
+                <div class="prog-info">
+                  <span class="prog-role">Data Analyst Intern</span>
+                  <span class="prog-date mono">Dec 2020 – Mar 2021</span>
+                </div>
+              </li>
+              <li class="prog-step">
+                <div class="prog-node" aria-hidden="true">2</div>
+                <div class="prog-info">
+                  <span class="prog-role">Data Analyst</span>
+                  <span class="prog-date mono">Mar 2021 – Jun 2023</span>
+                </div>
+              </li>
+              <li class="prog-step">
+                <div class="prog-node" aria-hidden="true">3</div>
+                <div class="prog-info">
+                  <span class="prog-role">Senior Data Analyst</span>
+                  <span class="prog-date mono">Jul 2023 – Jun 2025</span>
+                </div>
+              </li>
+              <li class="prog-step">
+                <div class="prog-node" aria-hidden="true">4</div>
+                <div class="prog-info">
+                  <span class="prog-role">Assistant Lead - Data Analyst</span>
+                  <span class="prog-date mono">Jul 2025 – Sept 2026</span>
+                </div>
+              </li>
+              <li class="prog-step is-current">
+                <div class="prog-node" aria-hidden="true">5</div>
+                <div class="prog-info">
+                  <span class="prog-role">Manager - Data Analyst</span>
+                  <span class="prog-date mono">Promoted Oct 2026</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Awards & Recognition -->
+        <div class="awards-grid" aria-label="Awards and Recognition">
+          <article class="award-card card">
+            <div class="award-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"></path>
+                <path d="m18 14-6-6-6 6"></path>
+                <path d="M4 4h16"></path>
+              </svg>
+            </div>
+            <div class="award-badge mono">October 2026</div>
+            <h3 class="award-title">Manager Promotion</h3>
+            <p class="award-desc">
+              Promoted to Manager - Data Analyst following continuous leadership in enterprise AI integration and cross-functional data pipeline engineering.
+            </p>
+          </article>
+
+          <article class="award-card card">
+            <div class="award-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <div class="award-badge mono">2025 &amp; 2023</div>
+            <h3 class="award-title">Annual Rewards &amp; Recognition</h3>
+            <p class="award-desc">
+              Winner of the top corporate award for Outstanding Work in the Data Field at Ketto.
+            </p>
+          </article>
+
+          <article class="award-card card">
+            <div class="award-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="award-badge mono">3x Consecutive</div>
+            <h3 class="award-title">Quarterly Excellence Awards</h3>
+            <p class="award-desc">
+              Recognized for exceptional execution and data delivery across Q1 (Jul–Sept 2025), Q2 (Oct–Dec 2025), and Q3 (Jan–Mar 2026).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Case Studies Section -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 id="projects-heading" class="section-title">Flagship Case Studies</h2>
+            <p class="section-subtitle">Click any project card to inspect the full Problem, Solution, Quantified Impact, and Tech Stack.</p>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div class="filter-tabs" role="group" aria-label="Filter case studies by category">
+            <button type="button" class="filter-btn is-active" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-filter="genai">GenAI &amp; LLMs</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-filter="engineering">Data Engineering</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-filter="ml">ML &amp; Growth</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card card" data-categories="genai">
+            <div class="project-top">
+              <div class="project-tags">
+                <span class="cat-pill">GenAI &amp; LLMs</span>
+              </div>
+              <span class="impact-pill mono">80% Faster Reporting</span>
+            </div>
+            <h3 class="project-title">Enterprise LLM Analytics Chatbot &amp; Semantic Layer</h3>
+            <p class="project-summary">
+              Self-service NL-to-SQL analytics assistant backed by a governed semantic layer, enabling business stakeholders to query PostgreSQL warehouses in plain English.
+            </p>
+            <div class="project-stack">
+              <span class="tech-chip">LLM Integration</span>
+              <span class="tech-chip">Prompt Engineering</span>
+              <span class="tech-chip">SQL</span>
+              <span class="tech-chip">PostgreSQL</span>
+              <span class="tech-chip">NL-to-SQL</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="read-more-link case-study-trigger" data-project-id="llm-chatbot">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card card" data-categories="genai,engineering">
+            <div class="project-top">
+              <div class="project-tags">
+                <span class="cat-pill">GenAI &amp; LLMs</span>
+                <span class="cat-pill">Data Engineering</span>
+              </div>
+              <span class="impact-pill mono">75% Less Triage Time</span>
+            </div>
+            <h3 class="project-title">AI-Driven Pipeline Diagnostics &amp; Anomaly Monitoring</h3>
+            <p class="project-summary">
+              Automated Claude-powered root-cause analysis and real-time anomaly monitoring system that surfaces pipeline bottlenecks and failure context immediately.
+            </p>
+            <div class="project-stack">
+              <span class="tech-chip">Claude</span>
+              <span class="tech-chip">Generative AI</span>
+              <span class="tech-chip">Real-time Analytics</span>
+              <span class="tech-chip">Python</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="read-more-link case-study-trigger" data-project-id="pipeline-diagnostics">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card card" data-categories="engineering">
+            <div class="project-top">
+              <div class="project-tags">
+                <span class="cat-pill">Data Engineering</span>
+              </div>
+              <span class="impact-pill mono">95% Fewer Failures</span>
+            </div>
+            <h3 class="project-title">Snowflake &amp; DBT Warehouse Modernization (Metago)</h3>
+            <p class="project-summary">
+              Re-architected core data warehouse transformations, slashing DBT failures from every other day to 1–2/month while accelerating report delivery by 50%.
+            </p>
+            <div class="project-stack">
+              <span class="tech-chip">Snowflake</span>
+              <span class="tech-chip">DBT</span>
+              <span class="tech-chip">SQL</span>
+              <span class="tech-chip">Data Pipeline Engineering</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="read-more-link case-study-trigger" data-project-id="snowflake-dbt">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card card" data-categories="ml">
+            <div class="project-top">
+              <div class="project-tags">
+                <span class="cat-pill">ML &amp; Growth</span>
+              </div>
+              <span class="impact-pill mono">+18% Telecalling Conv.</span>
+            </div>
+            <h3 class="project-title">BERT Audience Targeting &amp; Donor Cohort ML Models</h3>
+            <p class="project-summary">
+              NLP-driven donor propensity and cohort segmentation models that cut outreach volume by 30%, lifted telecalling conversion by 18%, and grew donor revenue by 8%.
+            </p>
+            <div class="project-stack">
+              <span class="tech-chip">BERT</span>
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">Predictive Modeling</span>
+              <span class="tech-chip">Cohort Analysis</span>
+              <span class="tech-chip">Segmentation</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="read-more-link case-study-trigger" data-project-id="bert-targeting">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card card" data-categories="ml">
+            <div class="project-top">
+              <div class="project-tags">
+                <span class="cat-pill">ML &amp; Growth</span>
+              </div>
+              <span class="impact-pill mono">+12% Ads ROI</span>
+            </div>
+            <h3 class="project-title">Multi-Channel Marketing Attribution &amp; Retention Optimization</h3>
+            <p class="project-summary">
+              Google Meridian attribution and experimentation framework delivering a 12% lift in ads team ROI, 13% higher subscription retention, and +10% international agent conversion.
+            </p>
+            <div class="project-stack">
+              <span class="tech-chip">Google Meridian</span>
+              <span class="tech-chip">Marketing Attribution</span>
+              <span class="tech-chip">Funnel Analysis</span>
+              <span class="tech-chip">A/B Testing</span>
+              <span class="tech-chip">SQL</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="read-more-link case-study-trigger" data-project-id="marketing-attribution">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card card" data-categories="genai,engineering">
+            <div class="project-top">
+              <div class="project-tags">
+                <span class="cat-pill">GenAI &amp; LLMs</span>
+                <span class="cat-pill">Data Engineering</span>
+              </div>
+              <span class="impact-pill mono">+50% Ops Productivity</span>
+            </div>
+            <h3 class="project-title">&ldquo;Content GPT&rdquo; Internal App &amp; Serverless Campaign Automation</h3>
+            <p class="project-summary">
+              Streamlit + ChatGPT internal workflow paired with AWS Lambda &amp; S3 4-hour refreshes, driving a 50% ops productivity surge and 20% organic traffic boost.
+            </p>
+            <div class="project-stack">
+              <span class="tech-chip">ChatGPT</span>
+              <span class="tech-chip">Streamlit</span>
+              <span class="tech-chip">AWS Lambda</span>
+              <span class="tech-chip">AWS S3</span>
+              <span class="tech-chip">Python</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="read-more-link case-study-trigger" data-project-id="content-gpt">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section section-alt" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Career Journey</span>
+          <h2 id="experience-heading" class="section-title">Professional Experience</h2>
+        </div>
+
+        <div class="experience-org card">
+          <div class="org-header">
+            <div>
+              <h3 class="org-name">Ketto Online Ventures</h3>
+              <p class="org-subtitle">5+ Years of Continuous Growth &amp; Leadership</p>
+            </div>
+            <span class="org-badge mono">Dec 2020 – Present</span>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-item is-highlight">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h4>Manager - Data Analyst</h4>
+                  <span class="timeline-date mono">Promoted Oct 2026</span>
+                </div>
+                <p class="timeline-desc">
+                  Leading enterprise AI integration, cross-functional data strategy, and resilient cloud data pipeline engineering across Business, Operations, Marketing, and Engineering.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h4>Assistant Lead - Data Analyst</h4>
+                  <span class="timeline-date mono">Jul 2025 – Sept 2026</span>
+                </div>
+                <p class="timeline-desc">
+                  Spearheaded production LLM applications (NL-to-SQL chatbot, Claude pipeline diagnostics), Snowflake/DBT modernization, and three consecutive Quarterly Excellence Awards.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h4>Senior Data Analyst</h4>
+                  <span class="timeline-date mono">Jul 2023 – Jun 2025</span>
+                </div>
+                <p class="timeline-desc">
+                  Architected BERT audience targeting, Google Meridian marketing attribution, and serverless Content GPT automation; awarded Annual Rewards &amp; Recognition (2023 &amp; 2025).
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h4>Data Analyst</h4>
+                  <span class="timeline-date mono">Mar 2021 – Jun 2023</span>
+                </div>
+                <p class="timeline-desc">
+                  Built foundational BI reporting, cohort analytics, funnel optimization, and A/B testing frameworks to guide product monetization and donor retention.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h4>Data Analyst Intern</h4>
+                  <span class="timeline-date mono">Dec 2020 – Mar 2021</span>
+                </div>
+                <p class="timeline-desc">
+                  Delivered 16% revenue growth across premium tiers via SQL exploratory analysis.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Collapsible Earlier Experience Accordion -->
+        <div class="accordion-wrapper">
+          <button
+            type="button"
+            class="accordion-trigger card"
+            id="earlier-exp-btn"
+            aria-expanded="false"
+            aria-controls="earlier-exp-panel"
+          >
+            <div class="accordion-title-group">
+              <span class="accordion-label">Earlier Experience (2013 – 2016)</span>
+              <span class="accordion-sub">3 prior roles in engineering, operations &amp; community leadership</span>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="accordion-panel" id="earlier-exp-panel" hidden>
+            <div class="earlier-grid">
+              <article class="earlier-card card">
+                <span class="mono earlier-date">Sept 2015 – Aug 2016</span>
+                <h4>Apprentice Engineer</h4>
+                <p class="earlier-org">Maharashtra State Electricity Generation Co.</p>
+              </article>
+
+              <article class="earlier-card card">
+                <span class="mono earlier-date">Oct 2014 – Jun 2015</span>
+                <h4>EDP In-Charge</h4>
+                <p class="earlier-org">KB Estate Builders and Developers</p>
+              </article>
+
+              <article class="earlier-card card">
+                <span class="mono earlier-date">Jun 2013 – Jun 2014</span>
+                <h4>Project Volunteer</h4>
+                <p class="earlier-org">Chinmaya Mission</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Academic Foundation</span>
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </div>
+
+        <div class="education-grid">
+          <article class="edu-card card">
+            <div class="edu-top">
+              <span class="edu-date mono">Sept 2019 – Mar 2020</span>
+              <span class="edu-grade mono">Grade: A+</span>
+            </div>
+            <h3 class="edu-degree">Post Graduate Program in Data Science Engineering</h3>
+            <p class="edu-school">Great Learning Institute</p>
+          </article>
+
+          <article class="edu-card card">
+            <div class="edu-top">
+              <span class="edu-date mono">Jul 2017 – Jun 2019</span>
+              <span class="edu-grade mono">GPA: 7.50/10</span>
+            </div>
+            <h3 class="edu-degree">Master of Technology in Electronics and Telecommunications</h3>
+            <p class="edu-school">Vishwakarma Institute of Technology</p>
+          </article>
+
+          <article class="edu-card card">
+            <div class="edu-top">
+              <span class="edu-date mono">Aug 2009 – May 2013</span>
+              <span class="edu-grade mono">Score: 61.5%</span>
+            </div>
+            <h3 class="edu-degree">Bachelor of Engineering in Electronics and Telecommunications</h3>
+            <p class="edu-school">Rajarshi Shahu College of Engineering</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Technical Stack Section -->
+    <section id="stack" class="section section-alt" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Core Capabilities</span>
+            <h2 id="stack-heading" class="section-title">Languages &amp; Technical Stack</h2>
+            <p class="section-subtitle">Production-proven languages, GenAI frameworks, cloud data pipelines, and analytics tooling.</p>
+          </div>
+
+          <div class="stack-filters" role="group" aria-label="Filter technical stack by domain">
+            <button type="button" class="stack-filter-btn is-active" aria-pressed="true" data-stack-filter="all">All</button>
+            <button type="button" class="stack-filter-btn" aria-pressed="false" data-stack-filter="languages">Languages</button>
+            <button type="button" class="stack-filter-btn" aria-pressed="false" data-stack-filter="genai">GenAI &amp; NLP</button>
+            <button type="button" class="stack-filter-btn" aria-pressed="false" data-stack-filter="cloud">Cloud &amp; Pipelines</button>
+            <button type="button" class="stack-filter-btn" aria-pressed="false" data-stack-filter="ml">ML &amp; Attribution</button>
+            <button type="button" class="stack-filter-btn" aria-pressed="false" data-stack-filter="bi">BI &amp; Reporting</button>
+          </div>
+        </div>
+
+        <div class="stack-grid" id="stack-grid">
+          <article class="stack-card card" data-stack-cat="languages">
+            <div class="stack-card-head">
+              <h3>Programming &amp; Query Languages</h3>
+              <span class="mono stack-count">3</span>
+            </div>
+            <div class="stack-pills">
+              <span class="skill-pill skill-primary">Python</span>
+              <span class="skill-pill skill-primary">SQL</span>
+              <span class="skill-pill skill-primary">PostgreSQL</span>
+            </div>
+          </article>
+
+          <article class="stack-card card" data-stack-cat="genai">
+            <div class="stack-card-head">
+              <h3>Generative AI &amp; NLP</h3>
+              <span class="mono stack-count">7</span>
+            </div>
+            <div class="stack-pills">
+              <span class="skill-pill">LLM Integration</span>
+              <span class="skill-pill">Claude Workflows</span>
+              <span class="skill-pill">ChatGPT</span>
+              <span class="skill-pill">Prompt Engineering</span>
+              <span class="skill-pill">NL-to-SQL</span>
+              <span class="skill-pill">BERT</span>
+              <span class="skill-pill">Streamlit</span>
+            </div>
+          </article>
+
+          <article class="stack-card card" data-stack-cat="cloud">
+            <div class="stack-card-head">
+              <h3>Cloud &amp; Data Pipelines</h3>
+              <span class="mono stack-count">6</span>
+            </div>
+            <div class="stack-pills">
+              <span class="skill-pill">Snowflake</span>
+              <span class="skill-pill">DBT</span>
+              <span class="skill-pill">AWS Lambda</span>
+              <span class="skill-pill">AWS S3</span>
+              <span class="skill-pill">Data Pipeline Engineering</span>
+              <span class="skill-pill">Real-time Dashboard Analytics</span>
+            </div>
+          </article>
+
+          <article class="stack-card card" data-stack-cat="ml">
+            <div class="stack-card-head">
+              <h3>Analytics, ML &amp; Attribution</h3>
+              <span class="mono stack-count">7</span>
+            </div>
+            <div class="stack-pills">
+              <span class="skill-pill">Predictive Modeling</span>
+              <span class="skill-pill">Cohort Analysis</span>
+              <span class="skill-pill">Segmentation</span>
+              <span class="skill-pill">Google Meridian</span>
+              <span class="skill-pill">Marketing Attribution</span>
+              <span class="skill-pill">Funnel Analysis</span>
+              <span class="skill-pill">A/B Testing</span>
+            </div>
+          </article>
+
+          <article class="stack-card card" data-stack-cat="bi">
+            <div class="stack-card-head">
+              <h3>BI &amp; Reporting</h3>
+              <span class="mono stack-count">4</span>
+            </div>
+            <div class="stack-pills">
+              <span class="skill-pill">Metabase</span>
+              <span class="skill-pill">Semantic Layer Design</span>
+              <span class="skill-pill">Executive Dashboards</span>
+              <span class="skill-pill">Exploratory Data Analysis</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Recruiter CTA Section -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 id="contact-heading" class="section-title">Contact &amp; Recruiter Inquiries</h2>
+          <p class="section-subtitle">Open to senior leadership roles in Data Science, Analytics Engineering, and Enterprise Generative AI.</p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Direct Contact Cards -->
+          <div class="contact-details">
+            <div class="contact-card card">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="contact-text">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:chavanrs.91@gmail.com" class="contact-value mono">chavanrs.91@gmail.com</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-copy="chavanrs.91@gmail.com"
+                  aria-label="Copy email address chavanrs.91@gmail.com"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="contact-text">
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+918669104872" class="contact-value mono">(+91) 8669104872</a>
+                </div>
+              </div>
+
+              <div class="contact-links-row">
+                <a
+                  href="https://www.linkedin.com/in/rahul-chavan-b7815765/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-full"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                  </svg>
+                  <span>LinkedIn Profile</span>
+                </a>
+                <a
+                  href="https://github.com/rahul-611"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-full"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Mailto Message Composer -->
+          <form class="composer-card card" id="mailto-composer" novalidate>
+            <h3>Quick Message Composer</h3>
+            <p class="composer-sub">Compose a note and launch your default email client pre-filled to Rahul.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="e.g., Priya Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="sender-org">Company / Role</label>
+                <input type="text" id="sender-org" name="org" placeholder="e.g., Talent Lead, Acme AI" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mail-subject">Subject</label>
+              <input type="text" id="mail-subject" name="subject" placeholder="e.g., Opportunity: Lead Data Scientist / GenAI" required />
+            </div>
+
+            <div class="form-group">
+              <label for="mail-body">Message</label>
+              <textarea id="mail-body" name="body" rows="4" placeholder="Share role details, timeline, or project context..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Open in Email Client</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Rahul Chavan. Crafted with clean HTML, CSS &amp; Vanilla JS.</p>
+      <a href="#top" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Case Study Modal -->
+  <div
+    class="modal-backdrop"
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog card" role="document">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close case study modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-categories" id="modal-categories"></div>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p class="modal-meta mono" id="modal-meta"></p>
+
+      <div class="modal-impact-bar" id="modal-impact-bar"></div>
+
+      <div class="modal-sections">
+        <div class="modal-block">
+          <h3>Problem</h3>
+          <p id="modal-problem"></p>
+        </div>
+        <div class="modal-block">
+          <h3>Solution</h3>
+          <p id="modal-solution"></p>
+        </div>
+        <div class="modal-block">
+          <h3>Quantified Impact</h3>
+          <p id="modal-impact-detail"></p>
+        </div>
+        <div class="modal-block">
+          <h3>Tech Stack</h3>
+          <div class="modal-stack" id="modal-stack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
