@@ -262,10 +262,112 @@
   }
 
   /* ========================================================================
-     7. Case Studies Category Filter Tabs
+     7. Case Studies Category Filter Tabs & Horizontal Carousel
      ======================================================================== */
   var projectFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+  var carouselEl = document.getElementById('projects-grid');
+  var carouselPrevBtn = document.getElementById('carousel-prev');
+  var carouselNextBtn = document.getElementById('carousel-next');
+  var carouselDotsEl = document.getElementById('carousel-dots');
+  var carouselScrollTicking = false;
+
+  function getVisibleProjectCards() {
+    return projectCards.filter(function (card) {
+      return !card.hidden;
+    });
+  }
+
+  function getCarouselStep() {
+    var visible = getVisibleProjectCards();
+    if (visible.length === 0) return 380;
+    var rect = visible[0].getBoundingClientRect();
+    return rect.width + 20;
+  }
+
+  function updateCarouselUI() {
+    carouselScrollTicking = false;
+    if (!carouselEl) return;
+
+    var visible = getVisibleProjectCards();
+    var step = getCarouselStep();
+    var scrollLeft = carouselEl.scrollLeft;
+    var maxScroll = Math.max(0, carouselEl.scrollWidth - carouselEl.clientWidth);
+    var activeIndex = step > 0 ? Math.round(scrollLeft / step) : 0;
+    activeIndex = Math.max(0, Math.min(activeIndex, Math.max(0, visible.length - 1)));
+
+    if (carouselPrevBtn) {
+      carouselPrevBtn.disabled = scrollLeft <= 6;
+    }
+    if (carouselNextBtn) {
+      carouselNextBtn.disabled = maxScroll <= 6 || scrollLeft >= maxScroll - 6;
+    }
+
+    if (carouselDotsEl) {
+      var dots = Array.prototype.slice.call(carouselDotsEl.querySelectorAll('.carousel-dot'));
+      dots.forEach(function (dot, idx) {
+        var isActive = idx === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+  }
+
+  function rebuildCarouselDots() {
+    if (!carouselDotsEl || !carouselEl) return;
+    var visible = getVisibleProjectCards();
+    carouselDotsEl.innerHTML = '';
+
+    visible.forEach(function (card, idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (idx === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Go to case study ' + (idx + 1));
+      dot.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+      dot.addEventListener('click', function () {
+        carouselEl.scrollTo({
+          left: idx * getCarouselStep(),
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      });
+      carouselDotsEl.appendChild(dot);
+    });
+
+    updateCarouselUI();
+  }
+
+  if (carouselPrevBtn && carouselEl) {
+    carouselPrevBtn.addEventListener('click', function () {
+      carouselEl.scrollBy({
+        left: -getCarouselStep(),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+    });
+  }
+
+  if (carouselNextBtn && carouselEl) {
+    carouselNextBtn.addEventListener('click', function () {
+      carouselEl.scrollBy({
+        left: getCarouselStep(),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+    });
+  }
+
+  if (carouselEl) {
+    carouselEl.addEventListener(
+      'scroll',
+      function () {
+        if (!carouselScrollTicking) {
+          carouselScrollTicking = true;
+          window.requestAnimationFrame(updateCarouselUI);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateCarouselUI, { passive: true });
+    rebuildCarouselDots();
+  }
 
   projectFilterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -282,6 +384,11 @@
         var show = filter === 'all' || cats.indexOf(filter) !== -1;
         card.hidden = !show;
       });
+
+      if (carouselEl) {
+        carouselEl.scrollTo({ left: 0, behavior: 'auto' });
+      }
+      rebuildCarouselDots();
     });
   });
 
@@ -573,39 +680,102 @@
   }
 
   /* ========================================================================
-     14. Scroll-Triggered Staggered Reveal Animations
+     14. Bidirectional Scroll Reveal Animations (Up & Down)
      ======================================================================== */
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    var lastScrollY = window.scrollY || 0;
+    document.documentElement.setAttribute('data-scroll-dir', 'down');
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        var currentY = window.scrollY || 0;
+        if (Math.abs(currentY - lastScrollY) > 4) {
+          document.documentElement.setAttribute('data-scroll-dir', currentY >= lastScrollY ? 'down' : 'up');
+          lastScrollY = currentY;
+        }
+      },
+      { passive: true }
+    );
+
     var revealTargets = Array.prototype.slice.call(
       document.querySelectorAll(
-        '.section-header, .section-header-row, .kpi-card, .about-narrative, .progression-card, .award-card, .project-card, .experience-org, .timeline-item, .accordion-wrapper, .edu-card, .stack-card, .contact-card, .composer-card'
+        '.section-header, .section-header-row, .kpi-card, .about-narrative, .progression-card, .award-card, .project-card, .experience-org, .accordion-wrapper, .edu-card, .stack-card, .contact-card, .composer-card'
       )
     );
 
     if (revealTargets.length > 0) {
       revealTargets.forEach(function (el, idx) {
         el.classList.add('reveal-item');
-        el.style.setProperty('--reveal-delay', String((idx % 6) * 55) + 'ms');
+        el.style.setProperty('--reveal-delay', String((idx % 5) * 45) + 'ms');
       });
 
       document.documentElement.classList.add('js-reveal-ready');
 
       var revealObserver = new IntersectionObserver(
-        function (entries, obs) {
+        function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            if (entry.isIntersecting) {
               entry.target.classList.add('is-revealed');
-              obs.unobserve(entry.target);
+            } else {
+              entry.target.classList.remove('is-revealed');
             }
           });
         },
-        { rootMargin: '0px 0px -30px 0px', threshold: 0.04 }
+        { rootMargin: '-24px 0px -24px 0px', threshold: [0, 0.06] }
       );
 
       revealTargets.forEach(function (el) {
         revealObserver.observe(el);
       });
     }
+  }
+
+  /* ========================================================================
+     14b. Sticky-Stacking & Unstacking Experience Deck
+     ======================================================================== */
+  var timelineItems = Array.prototype.slice.call(document.querySelectorAll('.timeline-item'));
+  var stackTicking = false;
+
+  function updateExperienceStack() {
+    stackTicking = false;
+    if (prefersReducedMotion || timelineItems.length < 2) return;
+
+    for (var i = 0; i < timelineItems.length; i++) {
+      var item = timelineItems[i];
+      if (i === timelineItems.length - 1) {
+        item.style.transform = 'scale(1)';
+        item.style.opacity = '1';
+        continue;
+      }
+
+      var currentRect = item.getBoundingClientRect();
+      var nextRect = timelineItems[i + 1].getBoundingClientRect();
+      var stickyTop = parseFloat(window.getComputedStyle(item).top) || 88;
+      var overlapDist = Math.max(0, (stickyTop + currentRect.height * 0.65) - nextRect.top);
+      var maxDist = Math.max(120, currentRect.height * 0.65);
+      var progress = Math.min(1, overlapDist / maxDist);
+
+      var scale = 1 - progress * 0.04;
+      var opacity = 1 - progress * 0.18;
+      item.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      item.style.opacity = opacity.toFixed(3);
+    }
+  }
+
+  if (!prefersReducedMotion && timelineItems.length > 1) {
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!stackTicking) {
+          stackTicking = true;
+          window.requestAnimationFrame(updateExperienceStack);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateExperienceStack, { passive: true });
+    updateExperienceStack();
   }
 
   /* ========================================================================
