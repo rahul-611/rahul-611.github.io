@@ -9,82 +9,82 @@
      ======================================================================== */
   var CASE_STUDIES = {
     'llm-chatbot': {
-      title: 'Enterprise LLM Analytics Chatbot & Semantic Layer',
+      title: 'Enterprise LLM Backend, Semantic Engine & Anti-Hallucination Prompting',
       meta: 'Ketto Online Ventures • Enterprise Production System',
       categories: ['GenAI & LLMs'],
-      impacts: ['80% Faster Ad-Hoc Reporting'],
+      impacts: ['80% Faster Data Retrieval'],
       problem:
         'Business, Operations, and Marketing teams relied heavily on analysts for recurring ad-hoc SQL queries, creating reporting bottlenecks and slowing down day-to-day decision-making.',
       solution:
-        'Architected a production NL-to-SQL analytics chatbot powered by LLM integration and structured prompt engineering, grounded in a governed semantic layer over PostgreSQL to ensure accurate, schema-aware query generation.',
+        'Architected an enterprise LLM backend featuring a database semantic abstraction layer, a Text-to-SQL query translation engine over PostgreSQL, and dynamic few-shot prompt templates with strict output schema constraints to eliminate LLM hallucinations.',
       impactDetail:
-        'Reduced ad-hoc reporting turnaround time by 80%, empowering non-technical stakeholders with reliable self-service data access while freeing analyst bandwidth for strategic modeling.',
-      stack: ['LLM Integration', 'Prompt Engineering', 'SQL', 'PostgreSQL', 'NL-to-SQL']
+        'Cut ad-hoc data retrieval cycles by 80%, empowering non-technical stakeholders with reliable self-service data access while freeing data science bandwidth for modeling.',
+      stack: ['Python', 'SQL', 'PostgreSQL', 'Text-to-SQL Pipelines', 'Prompt Engineering', 'Semantic Abstraction Layers']
     },
     'pipeline-diagnostics': {
-      title: 'AI-Driven Pipeline Diagnostics & Anomaly Monitoring',
+      title: 'Agentic LLM Pipeline Triage & Anomaly Diagnostics',
       meta: 'Ketto Online Ventures • Enterprise Production System',
       categories: ['GenAI & LLMs', 'Data Engineering'],
-      impacts: ['75% Less Triage Time'],
+      impacts: ['75% Lower Triage Latency'],
       problem:
-        'Diagnosing daily data pipeline failures and metric anomalies required manual log inspection across multiple tables and jobs, delaying incident resolution.',
+        'Diagnosing distributed data pipeline failures and telemetry anomalies required manual log inspection across multiple tables and jobs, delaying incident resolution.',
       solution:
-        'Built an automated diagnostics workflow integrating Claude with real-time dashboard analytics and Python monitoring scripts to summarize root causes, surface affected downstream assets, and recommend remediation steps.',
+        'Built an agentic diagnostics workflow integrating Claude via structured reasoning workflows and Python to ingest and parse distributed pipeline diagnostics, surface affected downstream assets, and pinpoint telemetry anomalies.',
       impactDetail:
-        'Cut daily pipeline issue analysis and triage time by 75%, significantly improving data reliability and engineering response speed.',
-      stack: ['Claude', 'Generative AI Integration', 'Real-time Dashboard Analytics', 'Python']
+        'Reduced pipeline triage latency by 75%, significantly improving data reliability and engineering response speed.',
+      stack: ['Claude', 'LLM Integration', 'Python', 'Real-time Dashboard Analytics']
     },
     'snowflake-dbt': {
-      title: 'Snowflake & DBT Warehouse Modernization (Metago)',
+      title: 'Feature Store & Snowflake/dbt Warehouse Reliability (Metago)',
       meta: 'Ketto Online Ventures • Enterprise Production System',
       categories: ['Data Engineering'],
-      impacts: ['95% Fewer Pipeline Failures', '50% Faster Report Delivery'],
+      impacts: ['95% Fewer dbt Failures', '50% Faster Model Ingestion & Compute'],
       problem:
-        'Legacy transformation jobs suffered from frequent failures—occurring roughly every other day—causing stale dashboards and eroding stakeholder trust in enterprise metrics.',
+        'Legacy transformation jobs suffered from frequent failures—occurring roughly every other day—causing stale dashboards, delayed ML feature ingestion, and eroded stakeholder trust.',
       solution:
-        'Modernized the warehouse architecture on Snowflake and DBT with modular SQL models, incremental materializations, automated testing, and dependency-aware orchestration.',
+        'Modernized the warehouse architecture by engineering optimized dimensional schemas in Snowflake and dbt with modular SQL models, incremental materializations, automated testing, and dependency-aware orchestration.',
       impactDetail:
-        'Slashed DBT pipeline failure rates by 95% (from every other day down to 1–2 incidents per month) and accelerated end-to-end report delivery by 50%.',
-      stack: ['Snowflake', 'DBT', 'SQL', 'Data Pipeline Engineering']
+        'Slashed dbt pipeline failure rates by 95% (from every other day down to 1–2 incidents per month) and accelerated downstream model ingestion and analytics compute by 50%.',
+      stack: ['Snowflake', 'dbt', 'SQL', 'Dimensional Schemas', 'Data Pipeline Engineering']
     },
     'bert-targeting': {
-      title: 'BERT Audience Targeting & Donor Cohort ML Models',
+      title: 'BERT Sequence Classification & Predictive Donation Cohort Models',
       meta: 'Ketto Online Ventures • Enterprise Production System',
       categories: ['ML & Growth'],
-      impacts: ['-30% Communication Volume', '+18% Telecalling Conversion', '+8% Donor Revenue'],
+      impacts: ['-30% Communication Fatigue', '+18% Sales Conversion', '+8% Donor Revenue'],
       problem:
-        'Broad, untargeted donor outreach led to high communication volume, agent fatigue, and suboptimal telecalling conversion rates.',
+        'Broad, untargeted donor outreach led to high communication fatigue, agent bandwidth waste, and suboptimal sales conversion rates.',
       solution:
-        'Trained BERT-based NLP representations combined with predictive propensity modeling, cohort analysis, and behavioral segmentation in Python to prioritize high-intent donor segments.',
+        'Fine-tuned BERT sequence classification models (PyTorch / Hugging Face) for customer demographic and community inference, paired with scikit-learn ML donor cohort propensity models and feature engineering.',
       impactDetail:
-        'Reduced overall communication volume by 30%, boosted telecalling conversion efficiency by 18%, and increased donor revenue by 8%.',
-      stack: ['BERT', 'Python', 'Predictive Modeling', 'Cohort Analysis', 'Segmentation']
+        'Reduced communication fatigue by 30%, lifted sales conversion by 18%, and increased donor conversion revenue by 8%.',
+      stack: ['PyTorch / Hugging Face', 'BERT', 'scikit-learn', 'Cohort Modeling', 'Feature Engineering']
     },
     'marketing-attribution': {
-      title: 'Multi-Channel Marketing Attribution & Retention Optimization',
+      title: 'Google Meridian Bayesian MMM & Predictive Retention Telemetry',
       meta: 'Ketto Online Ventures • Enterprise Production System',
       categories: ['ML & Growth'],
-      impacts: ['+12% Ads Team ROI', '+13% Subscription Retention', '+10% Intl. Agent Conversion'],
+      impacts: ['+12% Multi-Channel ROI', '+13% Subscription Retention', '+10% Intl. Conversion'],
       problem:
-        'Multi-channel acquisition spend and subscription funnels lacked unified causal attribution, making budget allocation and retention interventions difficult to optimize.',
+        'Multi-channel acquisition spend and subscription funnels lacked causal incrementality measurement, making budget allocation and retention interventions difficult to optimize.',
       solution:
-        'Implemented Google Meridian marketing attribution alongside granular SQL funnel analysis and controlled A/B testing across paid acquisition, subscription lifecycle, and international agent workflows.',
+        'Implemented Google Meridian Bayesian Marketing Mix Modeling (MMM) to estimate cross-channel incremental ROAS alongside predictive interaction matrices on behavioral telemetry and controlled A/B testing.',
       impactDetail:
-        'Drove a 12% lift in ads team ROI, a 13% increase in subscription retention, and a 10% boost in international agent conversion.',
-      stack: ['Google Meridian', 'Marketing Attribution', 'Funnel Analysis', 'A/B Testing', 'SQL']
+        'Drove a 12% lift in multi-channel advertising ROI, a 13% increase in subscription retention, and a 10% lift in international conversion.',
+      stack: ['Google Meridian MMM', 'Causal Inference', 'A/B Testing', 'Retention Modeling', 'SQL']
     },
     'content-gpt': {
-      title: '"Content GPT" Internal App & Serverless Campaign Automation',
+      title: '"Content GPT" GenAI App, Batch Scoring & Pricing Elasticity',
       meta: 'Ketto Online Ventures • Enterprise Production System',
       categories: ['GenAI & LLMs', 'Data Engineering'],
-      impacts: ['+50% Internal Ops Productivity', '+20% Organic Traffic'],
+      impacts: ['+50% Ops Productivity', '+20% Organic Engagement', '+12% Tip Yield / +16% Premium Revenue'],
       problem:
-        'Internal operations teams spent excessive manual effort drafting campaign content, while campaign performance feeds lacked frequent automated refreshes.',
+        'Internal operations teams spent excessive manual effort drafting campaign content, campaign scoring feeds lacked frequent refreshes, and pricing tiers needed empirical elasticity validation.',
       solution:
-        'Developed "Content GPT" using ChatGPT and Streamlit for guided internal content generation, paired with serverless AWS Lambda and AWS S3 pipelines executing automated 4-hour data refreshes.',
+        'Developed "Content GPT" using OpenAI APIs, Streamlit, and few-shot creative prompts; deployed automated batch scoring algorithms refreshed every 4 hours via AWS Lambda & S3; and executed pricing elasticity A/B hypothesis tests.',
       impactDetail:
-        'Delivered a 50% productivity surge for internal ops teams and a 20% organic traffic boost backed by fresh 4-hour serverless campaign updates.',
-      stack: ['ChatGPT', 'Streamlit', 'AWS Lambda', 'AWS S3', 'Python']
+        'Delivered a 50% operational productivity surge, a 20% lift in organic campaign engagement, a 12% tip yield expansion, and 16% premium tier revenue growth.',
+      stack: ['OpenAI APIs', 'Streamlit', 'AWS Lambda', 'AWS S3', 'Hypothesis Testing']
     }
   };
 
