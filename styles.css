@@ -269,15 +269,19 @@ button {
   }
 }
 
-/* Scroll-triggered reveal animations (only hidden when JS initializes) */
+/* Scroll-triggered bidirectional reveal animations (only hidden when JS initializes) */
 .js-reveal-ready .reveal-item {
   opacity: 0;
-  transform: translateY(18px) scale(0.985);
+  transform: translateY(20px) scale(0.985);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
+}
+
+.js-reveal-ready[data-scroll-dir="up"] .reveal-item:not(.is-revealed) {
+  transform: translateY(-20px) scale(0.985);
 }
 
 .js-reveal-ready .reveal-item.is-revealed {
@@ -783,31 +787,174 @@ button {
 }
 
 .award-card {
-  padding: 24px;
+  padding: 26px 24px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
-.award-card:hover {
-  transform: translateY(-3px);
+.award-milestone {
+  --milestone-delay: 0s;
+}
+
+.award-milestone:nth-child(2) {
+  --milestone-delay: 0.7s;
+}
+
+.award-milestone:nth-child(3) {
+  --milestone-delay: 1.4s;
+}
+
+.award-card:hover,
+.award-card:focus-within {
+  transform: translateY(-5px);
   border-color: var(--sand);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 14px 36px rgba(184, 125, 75, 0.16), var(--shadow-md);
 }
 
-.award-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  background-color: var(--sand-soft);
+.trophy-stage {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.award-icon.trophy-svg-wrap {
+  position: relative;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--sand-soft), var(--accent-soft));
+  border: 1px solid rgba(184, 125, 75, 0.28);
   color: var(--sand);
   display: grid;
   place-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 0;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
-.award-icon svg {
-  width: 20px;
-  height: 20px;
+.award-icon.trophy-svg-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.award-icon.trophy-svg-wrap svg {
+  width: 34px;
+  height: 34px;
+}
+
+.trophy-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sand);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.trophy-ring-2 {
+  border-color: var(--accent);
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--sand);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sparkle-1 { top: 2px; right: 4px; }
+.sparkle-2 { bottom: 6px; left: 0; background-color: var(--accent); }
+.sparkle-3 { top: 10px; left: -2px; width: 4px; height: 4px; }
+
+@keyframes trophyLevitate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.06); }
+}
+
+@keyframes ringExpand {
+  0% { transform: scale(0.75); opacity: 0.7; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes sparkleBurst {
+  0%, 100% { transform: scale(0.4) translateY(0); opacity: 0; }
+  45% { transform: scale(1.25) translateY(-6px); opacity: 0.95; }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(130%); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .award-milestone:hover .trophy-svg-wrap,
+  .award-milestone:focus-within .trophy-svg-wrap {
+    animation: trophyLevitate 2s ease-in-out infinite;
+    box-shadow: 0 8px 22px rgba(184, 125, 75, 0.25);
+  }
+
+  .award-milestone:hover .trophy-svg-wrap::after,
+  .award-milestone:focus-within .trophy-svg-wrap::after {
+    animation: shimmerSweep 1.6s ease-in-out infinite;
+  }
+
+  .award-milestone:hover .trophy-ring-1,
+  .award-milestone:focus-within .trophy-ring-1 {
+    animation: ringExpand 1.8s ease-out infinite;
+  }
+
+  .award-milestone:hover .trophy-ring-2,
+  .award-milestone:focus-within .trophy-ring-2 {
+    animation: ringExpand 1.8s ease-out 0.6s infinite;
+  }
+
+  .award-milestone:hover .sparkle,
+  .award-milestone:focus-within .sparkle {
+    animation: sparkleBurst 1.7s ease-in-out infinite;
+  }
+
+  .award-milestone:hover .sparkle-2 { animation-delay: 0.35s; }
+  .award-milestone:hover .sparkle-3 { animation-delay: 0.7s; }
+}
+
+/* Mobile / Touch: live continuous staggered milestone celebration */
+@media (hover: none), (pointer: coarse) {
+  .award-milestone {
+    border-color: rgba(184, 125, 75, 0.35);
+  }
+
+  .award-milestone .trophy-svg-wrap {
+    animation: trophyLevitate 2.8s ease-in-out var(--milestone-delay) infinite;
+    box-shadow: 0 6px 18px rgba(184, 125, 75, 0.18);
+  }
+
+  .award-milestone .trophy-svg-wrap::after {
+    animation: shimmerSweep 3.2s ease-in-out var(--milestone-delay) infinite;
+  }
+
+  .award-milestone .trophy-ring-1 {
+    animation: ringExpand 2.6s ease-out var(--milestone-delay) infinite;
+  }
+
+  .award-milestone .trophy-ring-2 {
+    animation: ringExpand 2.6s ease-out calc(var(--milestone-delay) + 0.9s) infinite;
+  }
+
+  .award-milestone .sparkle {
+    animation: sparkleBurst 2.4s ease-in-out var(--milestone-delay) infinite;
+  }
 }
 
 .award-badge {
@@ -869,17 +1016,95 @@ button {
   color: #0F1716;
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.projects-carousel-wrap {
+  position: relative;
+}
+
+.projects-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 18px;
+  scrollbar-width: none;
+}
+
+.projects-carousel::-webkit-scrollbar {
+  display: none;
 }
 
 .project-card {
   position: relative;
+  flex: 0 0 360px;
+  scroll-snap-align: start;
   padding: 24px;
   display: flex;
   flex-direction: column;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--border-strong);
+  transition: width var(--transition), background-color var(--transition);
+}
+
+.carousel-dot.is-active {
+  width: 26px;
+  background-color: var(--accent);
+}
+
+.carousel-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition), opacity var(--transition);
+}
+
+.carousel-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--surface-sage);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .project-card[hidden] {
@@ -1006,11 +1231,11 @@ button {
 }
 
 /* ==========================================================================
-   Experience Timeline & Accordion
+   Experience Sticky-Stacking Deck & Accordion
    ========================================================================== */
 .experience-org {
   padding: 30px;
-  margin-bottom: 20px;
+  margin-bottom: 32px;
 }
 
 .org-header {
@@ -1047,37 +1272,50 @@ button {
 
 .timeline {
   list-style: none;
-  padding: 0;
+  padding: 0 0 12px;
   margin: 0;
   position: relative;
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background-color: var(--border-strong);
+.timeline-item {
+  position: sticky;
+  top: calc(var(--header-height) + 16px + (var(--stack-idx, 0) * 14px));
+  z-index: calc(1 + var(--stack-idx, 0));
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 24px 22px 46px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 24px rgba(22, 36, 33, 0.08);
+  transform-origin: center top;
+  transition: transform 0.12s linear, opacity 0.12s linear, border-color var(--transition);
+  will-change: transform, opacity;
 }
 
-.timeline-item {
-  position: relative;
-  padding-left: 32px;
-  padding-bottom: 24px;
+[data-theme="dark"] .timeline-item {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
 }
+
+.timeline-item:nth-child(1) { --stack-idx: 0; }
+.timeline-item:nth-child(2) { --stack-idx: 1; }
+.timeline-item:nth-child(3) { --stack-idx: 2; }
+.timeline-item:nth-child(4) { --stack-idx: 3; }
+.timeline-item:nth-child(5) { --stack-idx: 4; }
 
 .timeline-item:last-child {
-  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.timeline-item.is-highlight {
+  border-color: var(--accent);
 }
 
 .timeline-marker {
   position: absolute;
-  left: 0;
-  top: 6px;
-  width: 16px;
-  height: 16px;
+  left: 18px;
+  top: 26px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background-color: var(--surface);
   border: 3px solid var(--accent);
@@ -1650,7 +1888,6 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .projects-grid,
   .awards-grid,
   .education-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1691,7 +1928,23 @@ button {
     min-height: 44px;
   }
 
-  .projects-grid,
+  .project-card {
+    flex: 0 0 min(86vw, 370px);
+  }
+
+  .experience-org {
+    padding: 20px 16px;
+  }
+
+  .timeline-item {
+    padding: 18px 18px 18px 40px;
+  }
+
+  .timeline-marker {
+    left: 14px;
+    top: 22px;
+  }
+
   .awards-grid,
   .education-grid,
   .earlier-grid,
@@ -1740,6 +1993,15 @@ button {
   }
 
   .cursor-glow,
+  .card::before,
+  .award-milestone .trophy-svg-wrap,
+  .award-milestone .trophy-svg-wrap::after,
+  .award-milestone .trophy-ring,
+  .award-milestone .sparkle {
+    animation: none !important;
+  }
+
+  .cursor-glow,
   .card::before {
     display: none !important;
   }
@@ -1782,6 +2044,7 @@ button {
   .cursor-glow,
   .hero-ambient,
   .hero-cta-row,
+  .carousel-controls,
   .filter-tabs,
   .stack-filters,
   .read-more-link,
