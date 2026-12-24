@@ -695,7 +695,7 @@
   }
 
   /* ========================================================================
-     10. Languages & Technical Stack Filter Pills
+     10. Languages & Technical Stack Filter Pills + "Production Proof" Explorer
      ======================================================================== */
   var stackFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.stack-filter-btn'));
   var stackCards = Array.prototype.slice.call(document.querySelectorAll('.stack-card'));
@@ -717,9 +717,319 @@
     });
   });
 
+  var SKILL_PROOFS = {
+    'Python': {
+      proof: 'Built the enterprise Text-to-SQL engine, Claude agentic diagnostics, BERT pipelines, and 4-hour AWS Lambda batch scoring at Ketto.',
+      projectId: 'llm-chatbot'
+    },
+    'SQL': {
+      proof: 'Engineered dimensional schemas in Snowflake/dbt (-95% failures) and delivered +16% premium tier revenue via exploratory pricing analysis.',
+      projectId: 'snowflake-dbt'
+    },
+    'PostgreSQL': {
+      proof: 'Powered the semantic abstraction layer & Text-to-SQL translation engine over PostgreSQL, cutting ad-hoc retrieval cycles by 80%.',
+      projectId: 'llm-chatbot'
+    },
+    'pandas': {
+      proof: 'Processed behavioral telemetry, cohort propensity features, and batch campaign scoring datasets in production Python pipelines.',
+      projectId: 'bert-targeting'
+    },
+    'NumPy': {
+      proof: 'Accelerated numerical feature engineering, interaction matrices, and statistical experimentation workflows.',
+      projectId: 'marketing-attribution'
+    },
+    'scikit-learn': {
+      proof: 'Trained ML donor cohort propensity models driving +8% donor conversion revenue alongside BERT targeting.',
+      projectId: 'bert-targeting'
+    },
+    'PyTorch / Hugging Face': {
+      proof: 'Fine-tuned BERT sequence classification models for demographic/community inference (-30% fatigue, +18% sales conversion).',
+      projectId: 'bert-targeting'
+    },
+    'Prompt Engineering': {
+      proof: 'Designed anti-hallucination prompt templates with strict output schema constraints for reliable Text-to-SQL generation.',
+      projectId: 'llm-chatbot'
+    },
+    'LLM Integration': {
+      proof: 'Integrated Claude & OpenAI APIs into production diagnostics and internal Content GPT workflows (+50% ops productivity).',
+      projectId: 'pipeline-diagnostics'
+    },
+    'Text-to-SQL Pipelines': {
+      proof: 'Architected production Text-to-SQL pipelines enabling non-technical teams to self-serve data 80% faster.',
+      projectId: 'llm-chatbot'
+    },
+    'Claude': {
+      proof: 'Built Claude structured reasoning workflows to parse distributed pipeline diagnostics, cutting triage latency by 75%.',
+      projectId: 'pipeline-diagnostics'
+    },
+    'ChatGPT / OpenAI APIs': {
+      proof: 'Developed "Content GPT" using OpenAI APIs and few-shot creative prompts, boosting operational productivity by 50%.',
+      projectId: 'content-gpt'
+    },
+    'Streamlit': {
+      proof: 'Shipped the interactive "Content GPT" GenAI web app with Streamlit for internal operations teams.',
+      projectId: 'content-gpt'
+    },
+    'Dynamic Few-Shot Prompting': {
+      proof: 'Implemented dynamic few-shot prompt selection with schema constraints to eliminate SQL query hallucinations.',
+      projectId: 'llm-chatbot'
+    },
+    'BERT': {
+      proof: 'Fine-tuned BERT sequence classification models at Ketto for demographic & community inference: -30% communication fatigue & +18% sales conversion.',
+      projectId: 'bert-targeting'
+    },
+    'Transformer Models': {
+      proof: 'Applied transformer architectures to unstructured user/campaign text for high-precision audience segmentation.',
+      projectId: 'bert-targeting'
+    },
+    'Cohort Modeling': {
+      proof: 'Built predictive donor cohort propensity models (+8% donor revenue) and subscription lifecycle cohorts.',
+      projectId: 'bert-targeting'
+    },
+    'Feature Engineering': {
+      proof: 'Engineered behavioral and demographic features powering Metago feature store ingestion (+50% faster compute) and cohort models.',
+      projectId: 'snowflake-dbt'
+    },
+    'Supervised Learning': {
+      proof: 'Deployed supervised classification and propensity models for sales conversion (+18%) and retention (+13%).',
+      projectId: 'bert-targeting'
+    },
+    'Predictive Modeling': {
+      proof: 'Developed predictive interaction matrices on behavioral telemetry (+13% subscription retention, +10% international conversion).',
+      projectId: 'marketing-attribution'
+    },
+    'Time-Series Analysis': {
+      proof: 'Modeled temporal campaign cadence, adstock/saturation effects, and multi-channel acquisition trends.',
+      projectId: 'marketing-attribution'
+    },
+    'Google Meridian MMM': {
+      proof: 'Implemented Google Meridian Bayesian MMM to estimate cross-channel incremental ROAS, lifting multi-channel ROI by +12%.',
+      projectId: 'marketing-attribution'
+    },
+    'Causal Inference': {
+      proof: 'Quantified true incremental marketing lift and pricing elasticity beyond correlation-based attribution.',
+      projectId: 'marketing-attribution'
+    },
+    'A/B Testing & Experimentation': {
+      proof: 'Executed controlled pricing elasticity A/B tests driving +12% tip yield expansion and +16% premium tier revenue.',
+      projectId: 'content-gpt'
+    },
+    'Hypothesis Testing': {
+      proof: 'Validated product, pricing, and retention hypotheses with rigorous statistical significance testing.',
+      projectId: 'content-gpt'
+    },
+    'Marketing Attribution': {
+      proof: 'Unified cross-channel attribution with Bayesian MMM to optimize budget allocation (+12% ads ROI).',
+      projectId: 'marketing-attribution'
+    },
+    'Snowflake': {
+      proof: 'Engineered Metago dimensional schemas in Snowflake & dbt: -95% dbt failures & +50% faster analytics compute.',
+      projectId: 'snowflake-dbt'
+    },
+    'dbt': {
+      proof: 'Modernized dbt transformation pipelines with modular models and automated tests, slashing failures by 95%.',
+      projectId: 'snowflake-dbt'
+    },
+    'AWS (SageMaker, Redshift, Lambda, S3, Stitch)': {
+      proof: 'Deployed automated 4-hour AWS Lambda & S3 batch scoring (+20% organic engagement) alongside SageMaker, Redshift & Stitch workflows.',
+      projectId: 'content-gpt'
+    },
+    'Semantic Abstraction Layers': {
+      proof: 'Designed a database semantic abstraction layer enabling accurate, hallucination-free enterprise Text-to-SQL.',
+      projectId: 'llm-chatbot'
+    },
+    'User Segmentation': {
+      proof: 'Segmented donor and fundraiser cohorts via ML & BERT inference, cutting communication fatigue by 30%.',
+      projectId: 'bert-targeting'
+    },
+    'Funnel Analytics': {
+      proof: 'Identified high-leverage conversion drop-offs across international and domestic donation funnels (+10% intl. conversion).',
+      projectId: 'marketing-attribution'
+    },
+    'Cohort Analysis': {
+      proof: 'Tracked long-term donor & subscriber retention cohorts to guide product and pricing interventions.',
+      projectId: 'marketing-attribution'
+    },
+    'Retention Modeling': {
+      proof: 'Built predictive retention telemetry models lifting subscription retention by +13%.',
+      projectId: 'marketing-attribution'
+    },
+    'Tableau': {
+      proof: 'Delivered executive KPI & funnel dashboards for Business, Operations, and Marketing leadership.',
+      projectId: 'marketing-attribution'
+    },
+    'Metabase': {
+      proof: 'Enabled self-service operational reporting and real-time pipeline health monitoring.',
+      projectId: 'pipeline-diagnostics'
+    },
+    'MS Excel': {
+      proof: 'Supported financial modeling, ad-hoc executive summaries, and pricing scenario analyses.',
+      projectId: 'content-gpt'
+    },
+    'Real-time Dashboard Analytics': {
+      proof: 'Paired Claude agentic triage with real-time diagnostic dashboards to cut pipeline triage latency by 75%.',
+      projectId: 'pipeline-diagnostics'
+    }
+  };
+
+  var skillPills = Array.prototype.slice.call(document.querySelectorAll('.skill-pill'));
+  var stackSpotlight = document.getElementById('stack-spotlight');
+  var stackSpotlightSkill = document.getElementById('stack-spotlight-skill');
+  var stackSpotlightText = document.getElementById('stack-spotlight-text');
+  var stackSpotlightCta = document.getElementById('stack-spotlight-cta');
+
+  function selectSkillProof(pill) {
+    if (!pill || !stackSpotlight) return;
+    var skillName = pill.getAttribute('data-skill') || pill.textContent.trim();
+    var entry = SKILL_PROOFS[skillName];
+    if (!entry) return;
+
+    skillPills.forEach(function (p) {
+      p.classList.toggle('is-selected', p === pill);
+    });
+
+    stackSpotlight.classList.add('is-updating');
+    if (stackSpotlightSkill) stackSpotlightSkill.textContent = skillName;
+    if (stackSpotlightText) stackSpotlightText.textContent = entry.proof;
+    if (stackSpotlightCta) {
+      if (entry.projectId && CASE_STUDIES[entry.projectId]) {
+        stackSpotlightCta.hidden = false;
+        stackSpotlightCta.setAttribute('data-project-id', entry.projectId);
+      } else {
+        stackSpotlightCta.hidden = true;
+      }
+    }
+    window.requestAnimationFrame(function () {
+      stackSpotlight.classList.remove('is-updating');
+    });
+  }
+
+  skillPills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      selectSkillProof(pill);
+    });
+    pill.addEventListener('mouseenter', function () {
+      selectSkillProof(pill);
+    });
+  });
+
+  if (stackSpotlightCta) {
+    stackSpotlightCta.addEventListener('click', function () {
+      var id = stackSpotlightCta.getAttribute('data-project-id');
+      if (id) openCaseStudyModal(id);
+    });
+  }
+
   /* ========================================================================
-     11. Copy Email Button + Mailto Message Composer
+     10b. Interactive Career Progression Explorer (#about)
      ======================================================================== */
+  var CAREER_STAGES = [
+    {
+      role: 'Data Analyst Intern',
+      date: 'Dec 2020 – Mar 2021',
+      desc: 'Delivered 16% revenue growth across premium tiers via SQL exploratory analysis and pricing elasticity evaluation.'
+    },
+    {
+      role: 'Data Analyst',
+      date: 'Mar 2021 – Jun 2023',
+      desc: 'Built predictive retention telemetry (+13% subscription retention), cohort propensity modeling (+8% donor revenue), funnel analytics, and pricing elasticity A/B tests (+12% tip yield expansion).'
+    },
+    {
+      role: 'Senior Data Analyst',
+      date: 'Jul 2023 – Jun 2025',
+      desc: 'Deployed fine-tuned BERT sequence classification (-30% fatigue, +18% conversion), Google Meridian Bayesian MMM (+12% ROI), 4-hour AWS Lambda/S3 batch scoring (+20% engagement), and Content GPT (+50% ops productivity); awarded Annual R&R (2023 & 2025).'
+    },
+    {
+      role: 'Assistant Lead - Data Analyst',
+      date: 'Jul 2025 – Sept 2026',
+      desc: 'Engineered dynamic few-shot Text-to-SQL (80% faster retrieval), Claude agentic pipeline diagnostics (75% lower triage latency), and Snowflake/dbt dimensional schemas (95% fewer dbt failures); earned 3 consecutive Quarterly Excellence Awards.'
+    },
+    {
+      role: 'Manager - Data Analyst',
+      date: 'Promoted Oct 2026',
+      desc: 'Leading enterprise AI integration, statistical modeling strategy, and resilient cloud data platform architecture across Business, Operations, Marketing, and Engineering.'
+    }
+  ];
+
+  var progSteps = Array.prototype.slice.call(document.querySelectorAll('.prog-step'));
+  var progTrackFill = document.getElementById('prog-track-fill');
+  var progSpotlight = document.getElementById('prog-spotlight');
+  var progSpotlightDate = document.getElementById('prog-spotlight-date');
+  var progSpotlightRole = document.getElementById('prog-spotlight-role');
+  var progSpotlightDesc = document.getElementById('prog-spotlight-desc');
+
+  function selectCareerStage(idx) {
+    var data = CAREER_STAGES[idx];
+    if (!data) return;
+
+    progSteps.forEach(function (step, i) {
+      var active = i === idx;
+      step.classList.toggle('is-selected', active);
+      step.setAttribute('aria-pressed', String(active));
+    });
+
+    if (progTrackFill) {
+      var pct = progSteps.length > 1 ? ((idx + 1) / progSteps.length) * 100 : 100;
+      progTrackFill.style.height = pct.toFixed(1) + '%';
+    }
+
+    if (progSpotlight) {
+      progSpotlight.classList.add('is-updating');
+      if (progSpotlightDate) progSpotlightDate.textContent = data.date;
+      if (progSpotlightRole) progSpotlightRole.textContent = data.role;
+      if (progSpotlightDesc) progSpotlightDesc.textContent = data.desc;
+      window.setTimeout(function () {
+        progSpotlight.classList.remove('is-updating');
+      }, 90);
+    }
+  }
+
+  progSteps.forEach(function (step, idx) {
+    step.addEventListener('click', function () {
+      selectCareerStage(idx);
+    });
+    step.addEventListener('mouseenter', function () {
+      selectCareerStage(idx);
+    });
+    step.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectCareerStage(idx);
+      }
+    });
+  });
+
+  /* ========================================================================
+     11. Copy Email Button, Quick-Intent Chips, Sparkles & Mailto Composer
+     ======================================================================== */
+  function spawnSparkles(anchorEl) {
+    if (prefersReducedMotion || !anchorEl) return;
+    var rect = anchorEl.getBoundingClientRect();
+    var originX = rect.left + rect.width / 2;
+    var originY = rect.top + rect.height / 2;
+    var colors = ['#2D6A5F', '#68B0A0', '#B87D4B', '#D59B6A', '#8FB9AE'];
+    var count = 14;
+
+    for (var i = 0; i < count; i++) {
+      var p = document.createElement('span');
+      p.className = 'sparkle-particle';
+      var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      var dist = 26 + Math.random() * 38;
+      p.style.left = originX + 'px';
+      p.style.top = originY + 'px';
+      p.style.backgroundColor = colors[i % colors.length];
+      p.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      p.style.setProperty('--ty', (Math.sin(angle) * dist - 14).toFixed(1) + 'px');
+      p.style.setProperty('--rot', ((Math.random() - 0.5) * 320).toFixed(0) + 'deg');
+      document.body.appendChild(p);
+      (function (node) {
+        window.setTimeout(function () {
+          if (node.parentNode) node.parentNode.removeChild(node);
+        }, 760);
+      })(p);
+    }
+  }
+
   var copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', function () {
@@ -728,13 +1038,16 @@
         navigator.clipboard.writeText(email).then(
           function () {
             showToast('Email copied: ' + email);
+            spawnSparkles(copyEmailBtn);
           },
           function () {
             fallbackCopy(email);
+            spawnSparkles(copyEmailBtn);
           }
         );
       } else {
         fallbackCopy(email);
+        spawnSparkles(copyEmailBtn);
       }
     });
   }
@@ -755,6 +1068,44 @@
     }
     document.body.removeChild(temp);
   }
+
+  var INTENT_PRESETS = {
+    ds: {
+      subject: 'Opportunity: Senior / Lead Data Scientist Role',
+      body: 'We were impressed by your work on BERT sequence classification, Bayesian MMM, and predictive retention modeling. Would you be open to connecting about a Data Scientist opportunity?'
+    },
+    genai: {
+      subject: 'Opportunity: Applied AI / LLM Systems Lead',
+      body: 'Your experience building enterprise Text-to-SQL pipelines, semantic abstraction layers, and Claude agentic diagnostics stood out to us. Let us schedule a quick chat about our Applied AI / LLM roadmap.'
+    },
+    manager: {
+      subject: 'Opportunity: Data Analytics & Engineering Manager',
+      body: 'We noticed your progression to Manager - Data Analyst and your Snowflake/dbt warehouse reliability work. We would love to discuss a data leadership role on our team.'
+    },
+    intro: {
+      subject: 'Quick Intro & Networking',
+      body: 'I came across your portfolio and would love to connect briefly to exchange notes on Applied AI, ML systems, and data engineering.'
+    }
+  };
+
+  var intentChips = Array.prototype.slice.call(document.querySelectorAll('.intent-chip'));
+  var mailSubjectInput = document.getElementById('mail-subject');
+  var mailBodyInput = document.getElementById('mail-body');
+
+  intentChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-intent');
+      var preset = INTENT_PRESETS[key];
+      if (!preset) return;
+
+      intentChips.forEach(function (c) {
+        c.classList.toggle('is-active', c === chip);
+      });
+
+      if (mailSubjectInput) mailSubjectInput.value = preset.subject;
+      if (mailBodyInput) mailBodyInput.value = preset.body;
+    });
+  });
 
   var mailtoForm = document.getElementById('mailto-composer');
   if (mailtoForm) {
@@ -783,6 +1134,8 @@
         '&body=' +
         encodeURIComponent(fullBody);
 
+      var submitBtn = mailtoForm.querySelector('button[type="submit"]');
+      spawnSparkles(submitBtn || mailtoForm);
       window.location.href = mailtoUrl;
       showToast('Opening your default email client...');
     });
