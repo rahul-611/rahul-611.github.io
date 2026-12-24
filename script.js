@@ -267,10 +267,89 @@
   var projectFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
   var carouselEl = document.getElementById('projects-grid');
+  var carouselWrapEl = document.querySelector('.projects-carousel-wrap');
   var carouselPrevBtn = document.getElementById('carousel-prev');
   var carouselNextBtn = document.getElementById('carousel-next');
   var carouselDotsEl = document.getElementById('carousel-dots');
   var carouselScrollTicking = false;
+
+  // Live auto-rotating carousel state
+  var autoScrollRafId = null;
+  var autoScrollLastTs = 0;
+  var autoScrollPos = 0;
+  var autoScrollDir = 1; // 1 = forward, -1 = backward
+  var autoScrollPauseUntil = 0;
+  var isPointerInsideCarousel = false;
+  var isFocusInsideCarousel = false;
+  var isTouchPaused = false;
+  var touchResumeTimer = null;
+
+  function isCarouselPaused() {
+    var modalOpen = modalBackdrop && !modalBackdrop.hidden;
+    return (
+      prefersReducedMotion ||
+      isPointerInsideCarousel ||
+      isFocusInsideCarousel ||
+      isTouchPaused ||
+      modalOpen
+    );
+  }
+
+  function stepAutoCarousel(ts) {
+    autoScrollRafId = null;
+    if (!carouselEl || isCarouselPaused()) return;
+
+    var maxScroll = Math.max(0, carouselEl.scrollWidth - carouselEl.clientWidth);
+    if (maxScroll <= 6) {
+      carouselEl.classList.remove('is-auto-scrolling');
+      return;
+    }
+
+    if (!autoScrollLastTs) {
+      autoScrollLastTs = ts;
+      autoScrollPos = carouselEl.scrollLeft;
+    }
+
+    var dt = Math.min((ts - autoScrollLastTs) / 1000, 0.05);
+    autoScrollLastTs = ts;
+
+    if (ts >= autoScrollPauseUntil) {
+      carouselEl.classList.add('is-auto-scrolling');
+      var speedPxPerSec = 32;
+      autoScrollPos += autoScrollDir * speedPxPerSec * dt;
+
+      if (autoScrollPos >= maxScroll) {
+        autoScrollPos = maxScroll;
+        autoScrollDir = -1;
+        autoScrollPauseUntil = ts + 950;
+      } else if (autoScrollPos <= 0) {
+        autoScrollPos = 0;
+        autoScrollDir = 1;
+        autoScrollPauseUntil = ts + 950;
+      }
+
+      carouselEl.scrollLeft = autoScrollPos;
+    }
+
+    autoScrollRafId = window.requestAnimationFrame(stepAutoCarousel);
+  }
+
+  function startAutoCarousel() {
+    if (!carouselEl || isCarouselPaused() || autoScrollRafId) return;
+    autoScrollLastTs = 0;
+    autoScrollPos = carouselEl.scrollLeft;
+    autoScrollRafId = window.requestAnimationFrame(stepAutoCarousel);
+  }
+
+  function stopAutoCarousel() {
+    if (autoScrollRafId) {
+      window.cancelAnimationFrame(autoScrollRafId);
+      autoScrollRafId = null;
+    }
+    if (carouselEl) {
+      carouselEl.classList.remove('is-auto-scrolling');
+    }
+  }
 
   function getVisibleProjectCards() {
     return projectCards.filter(function (card) {
@@ -325,8 +404,11 @@
       dot.setAttribute('aria-label', 'Go to case study ' + (idx + 1));
       dot.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
       dot.addEventListener('click', function () {
+        stopAutoCarousel();
+        var targetLeft = idx * getCarouselStep();
+        autoScrollPos = targetLeft;
         carouselEl.scrollTo({
-          left: idx * getCarouselStep(),
+          left: targetLeft,
           behavior: prefersReducedMotion ? 'auto' : 'smooth'
         });
       });
@@ -338,6 +420,7 @@
 
   if (carouselPrevBtn && carouselEl) {
     carouselPrevBtn.addEventListener('click', function () {
+      stopAutoCarousel();
       carouselEl.scrollBy({
         left: -getCarouselStep(),
         behavior: prefersReducedMotion ? 'auto' : 'smooth'
@@ -347,6 +430,7 @@
 
   if (carouselNextBtn && carouselEl) {
     carouselNextBtn.addEventListener('click', function () {
+      stopAutoCarousel();
       carouselEl.scrollBy({
         left: getCarouselStep(),
         behavior: prefersReducedMotion ? 'auto' : 'smooth'
@@ -358,6 +442,9 @@
     carouselEl.addEventListener(
       'scroll',
       function () {
+        if (!carouselEl.classList.contains('is-auto-scrolling')) {
+          autoScrollPos = carouselEl.scrollLeft;
+        }
         if (!carouselScrollTicking) {
           carouselScrollTicking = true;
           window.requestAnimationFrame(updateCarouselUI);
@@ -367,6 +454,68 @@
     );
     window.addEventListener('resize', updateCarouselUI, { passive: true });
     rebuildCarouselDots();
+
+    if (carouselWrapEl) {
+      carouselWrapEl.addEventListener('mouseenter', function () {
+        isPointerInsideCarousel = true;
+        stopAutoCarousel();
+      });
+
+      carouselWrapEl.addEventListener('mouseleave', function () {
+        isPointerInsideCarousel = false;
+        startAutoCarousel();
+      });
+
+      carouselWrapEl.addEventListener('focusin', function () {
+        isFocusInsideCarousel = true;
+        stopAutoCarousel();
+      });
+
+      carouselWrapEl.addEventListener('focusout', function (e) {
+        if (!carouselWrapEl.contains(e.relatedTarget)) {
+          isFocusInsideCarousel = false;
+          startAutoCarousel();
+        }
+      });
+
+      carouselWrapEl.addEventListener(
+        'touchstart',
+        function () {
+          isTouchPaused = true;
+          if (touchResumeTimer) clearTimeout(touchResumeTimer);
+          stopAutoCarousel();
+        },
+        { passive: true }
+      );
+
+      carouselWrapEl.addEventListener(
+        'touchend',
+        function () {
+          if (touchResumeTimer) clearTimeout(touchResumeTimer);
+          touchResumeTimer = setTimeout(function () {
+            isTouchPaused = false;
+            startAutoCarousel();
+          }, 1800);
+        },
+        { passive: true }
+      );
+
+      carouselWrapEl.addEventListener(
+        'wheel',
+        function () {
+          isTouchPaused = true;
+          if (touchResumeTimer) clearTimeout(touchResumeTimer);
+          stopAutoCarousel();
+          touchResumeTimer = setTimeout(function () {
+            isTouchPaused = false;
+            startAutoCarousel();
+          }, 1800);
+        },
+        { passive: true }
+      );
+    }
+
+    startAutoCarousel();
   }
 
   projectFilterBtns.forEach(function (btn) {
@@ -387,8 +536,11 @@
 
       if (carouselEl) {
         carouselEl.scrollTo({ left: 0, behavior: 'auto' });
+        autoScrollPos = 0;
+        autoScrollDir = 1;
       }
       rebuildCarouselDots();
+      startAutoCarousel();
     });
   });
 
@@ -463,6 +615,7 @@
 
     setBackgroundInert(true);
     modalBackdrop.hidden = false;
+    stopAutoCarousel();
     document.body.style.overflow = 'hidden';
     if (modalCloseBtn) {
       modalCloseBtn.focus();
@@ -477,6 +630,7 @@
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
     }
+    startAutoCarousel();
   }
 
   caseStudyTriggers.forEach(function (trigger) {
@@ -700,7 +854,7 @@
 
     var revealTargets = Array.prototype.slice.call(
       document.querySelectorAll(
-        '.section-header, .section-header-row, .kpi-card, .about-narrative, .progression-card, .award-card, .project-card, .experience-org, .accordion-wrapper, .edu-card, .stack-card, .contact-card, .composer-card'
+        '.section-header, .section-header-row, .kpi-card, .about-narrative, .progression-card, .award-card, .project-card, .experience-org, .accordion-wrapper, .stack-card, .contact-card, .composer-card'
       )
     );
 
@@ -796,6 +950,100 @@
     );
     window.addEventListener('resize', updateExperienceStack, { passive: true });
     updateExperienceStack();
+  }
+
+  /* ========================================================================
+     14c. Education Fanning Card Deck (Scroll-Driven) & 3D Flip Cards
+     ======================================================================== */
+  var eduDeckEl = document.getElementById('education-deck');
+  var eduCards = Array.prototype.slice.call(document.querySelectorAll('.edu-card'));
+  var eduTicking = false;
+
+  function updateEducationDeck() {
+    eduTicking = false;
+    if (!eduDeckEl || eduCards.length === 0) return;
+
+    if (prefersReducedMotion) {
+      eduCards.forEach(function (card) {
+        card.style.transform = '';
+      });
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var rect = eduDeckEl.getBoundingClientRect();
+
+    // Bell-curve progress: 0 (stacked above) -> 1 (fanned & settled in grid) -> 0 (stacked below)
+    var enterStart = vh * 0.94;
+    var enterEnd = vh * 0.56;
+    var exitStart = vh * 0.44;
+    var exitEnd = vh * 0.06;
+
+    var enterP = Math.max(0, Math.min(1, (enterStart - rect.top) / Math.max(1, enterStart - enterEnd)));
+    var exitP = Math.max(0, Math.min(1, (rect.bottom - exitEnd) / Math.max(1, exitStart - exitEnd)));
+    var spread = Math.min(enterP, exitP);
+    var easedSpread = 1 - Math.pow(1 - spread, 3);
+
+    var centerX = eduDeckEl.clientWidth / 2;
+    var centerY = eduDeckEl.clientHeight / 2;
+    var midIdx = (eduCards.length - 1) / 2;
+
+    eduCards.forEach(function (card, idx) {
+      var cardCenterX = card.offsetLeft + card.offsetWidth / 2;
+      var cardCenterY = card.offsetTop + card.offsetHeight / 2;
+
+      var relIdx = idx - midIdx;
+      var stackedX = centerX - cardCenterX + relIdx * 9;
+      var stackedY = centerY - cardCenterY + relIdx * 6;
+
+      var tx = stackedX * (1 - easedSpread);
+      var ty = stackedY * (1 - easedSpread);
+      var stackedRot = relIdx * 2.8 * (1 - easedSpread);
+      var fanArcRot = Math.sin(spread * Math.PI) * relIdx * 5.2;
+      var rot = stackedRot + fanArcRot;
+      var scale = 0.93 + 0.07 * easedSpread;
+
+      card.style.transform =
+        'translate3d(' +
+        tx.toFixed(2) +
+        'px, ' +
+        ty.toFixed(2) +
+        'px, 0) rotate(' +
+        rot.toFixed(2) +
+        'deg) scale(' +
+        scale.toFixed(4) +
+        ')';
+    });
+  }
+
+  if (eduDeckEl && eduCards.length > 0) {
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!eduTicking) {
+          eduTicking = true;
+          window.requestAnimationFrame(updateEducationDeck);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateEducationDeck, { passive: true });
+    updateEducationDeck();
+
+    eduCards.forEach(function (card) {
+      function toggleFlip() {
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', String(flipped));
+      }
+
+      card.addEventListener('click', toggleFlip);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+    });
   }
 
   /* ========================================================================
