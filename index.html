@@ -321,49 +321,65 @@
             </p>
           </div>
 
-          <!-- Visual Career Progression Bar -->
+          <!-- Interactive Career Progression Explorer -->
           <div class="progression-card card" aria-label="Career progression at Ketto Online Ventures">
             <div class="progression-header">
               <h3>Career Progression at Ketto</h3>
               <span class="mono progression-span">Dec 2020 — Oct 2026+</span>
             </div>
-            <ol class="progression-steps">
-              <li class="prog-step">
-                <div class="prog-node" aria-hidden="true">1</div>
-                <div class="prog-info">
-                  <span class="prog-role">Data Analyst Intern</span>
-                  <span class="prog-date mono">Dec 2020 – Mar 2021</span>
-                </div>
-              </li>
-              <li class="prog-step">
-                <div class="prog-node" aria-hidden="true">2</div>
-                <div class="prog-info">
-                  <span class="prog-role">Data Analyst</span>
-                  <span class="prog-date mono">Mar 2021 – Jun 2023</span>
-                </div>
-              </li>
-              <li class="prog-step">
-                <div class="prog-node" aria-hidden="true">3</div>
-                <div class="prog-info">
-                  <span class="prog-role">Senior Data Analyst</span>
-                  <span class="prog-date mono">Jul 2023 – Jun 2025</span>
-                </div>
-              </li>
-              <li class="prog-step">
-                <div class="prog-node" aria-hidden="true">4</div>
-                <div class="prog-info">
-                  <span class="prog-role">Assistant Lead - Data Analyst</span>
-                  <span class="prog-date mono">Jul 2025 – Sept 2026</span>
-                </div>
-              </li>
-              <li class="prog-step is-current">
-                <div class="prog-node" aria-hidden="true">5</div>
-                <div class="prog-info">
-                  <span class="prog-role">Manager - Data Analyst</span>
-                  <span class="prog-date mono">Promoted Oct 2026</span>
-                </div>
-              </li>
-            </ol>
+            <div class="prog-track-wrap">
+              <div class="prog-track" aria-hidden="true">
+                <div class="prog-track-fill" id="prog-track-fill" style="height: 100%;"></div>
+              </div>
+              <ol class="progression-steps" id="progression-steps">
+                <li class="prog-step" data-stage="0" tabindex="0" role="button" aria-pressed="false">
+                  <div class="prog-node" aria-hidden="true">1</div>
+                  <div class="prog-info">
+                    <span class="prog-role">Data Analyst Intern</span>
+                    <span class="prog-date mono">Dec 2020 – Mar 2021</span>
+                  </div>
+                </li>
+                <li class="prog-step" data-stage="1" tabindex="0" role="button" aria-pressed="false">
+                  <div class="prog-node" aria-hidden="true">2</div>
+                  <div class="prog-info">
+                    <span class="prog-role">Data Analyst</span>
+                    <span class="prog-date mono">Mar 2021 – Jun 2023</span>
+                  </div>
+                </li>
+                <li class="prog-step" data-stage="2" tabindex="0" role="button" aria-pressed="false">
+                  <div class="prog-node" aria-hidden="true">3</div>
+                  <div class="prog-info">
+                    <span class="prog-role">Senior Data Analyst</span>
+                    <span class="prog-date mono">Jul 2023 – Jun 2025</span>
+                  </div>
+                </li>
+                <li class="prog-step" data-stage="3" tabindex="0" role="button" aria-pressed="false">
+                  <div class="prog-node" aria-hidden="true">4</div>
+                  <div class="prog-info">
+                    <span class="prog-role">Assistant Lead - Data Analyst</span>
+                    <span class="prog-date mono">Jul 2025 – Sept 2026</span>
+                  </div>
+                </li>
+                <li class="prog-step is-current is-selected" data-stage="4" tabindex="0" role="button" aria-pressed="true">
+                  <div class="prog-node" aria-hidden="true">5</div>
+                  <div class="prog-info">
+                    <span class="prog-role">Manager - Data Analyst</span>
+                    <span class="prog-date mono">Promoted Oct 2026</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="prog-spotlight" id="prog-spotlight" aria-live="polite">
+              <div class="prog-spotlight-top">
+                <span class="prog-spotlight-eyebrow mono">Stage Spotlight</span>
+                <span class="prog-spotlight-date mono" id="prog-spotlight-date">Promoted Oct 2026</span>
+              </div>
+              <h4 class="prog-spotlight-role" id="prog-spotlight-role">Manager - Data Analyst</h4>
+              <p class="prog-spotlight-desc" id="prog-spotlight-desc">
+                Leading enterprise AI integration, statistical modeling strategy, and resilient cloud data platform architecture across Business, Operations, Marketing, and Engineering.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -870,26 +886,65 @@
           <div class="accordion-panel" id="earlier-exp-panel" hidden>
             <div class="earlier-grid">
               <article class="earlier-card card">
-                <span class="mono earlier-date">Jul 2018 – Jun 2019 (11 months)</span>
+                <div class="earlier-head">
+                  <div class="earlier-icon" aria-hidden="true">
+                    <!-- Medical C-Arm / Embedded Chip -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path>
+                      <path d="M12 9v6M9 12h6"></path>
+                    </svg>
+                  </div>
+                  <span class="mono earlier-date">Jul 2018 – Jun 2019 (11 months)</span>
+                </div>
                 <h4>Electronics Engineer Intern</h4>
                 <p class="earlier-org">Philips HIC (Healthcare Innovation Center), Pune</p>
                 <p class="earlier-desc">Contributed to developing Philips healthcare products, specifically supporting C-arm system integration and handling the embedded coding component.</p>
               </article>
 
               <article class="earlier-card card">
-                <span class="mono earlier-date">Sept 2015 – Aug 2016</span>
+                <div class="earlier-head">
+                  <div class="earlier-icon" aria-hidden="true">
+                    <!-- Power Grid / Lightning -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                  </div>
+                  <span class="mono earlier-date">Sept 2015 – Aug 2016</span>
+                </div>
                 <h4>Apprentice Engineer</h4>
                 <p class="earlier-org">Maharashtra State Electricity Generation Co.</p>
               </article>
 
               <article class="earlier-card card">
-                <span class="mono earlier-date">Oct 2014 – Jun 2015</span>
+                <div class="earlier-head">
+                  <div class="earlier-icon" aria-hidden="true">
+                    <!-- Data / EDP Terminal -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <path d="m7 10 3 2.5L7 15"></path>
+                      <path d="M13 15h4"></path>
+                    </svg>
+                  </div>
+                  <span class="mono earlier-date">Oct 2014 – Jun 2015</span>
+                </div>
                 <h4>EDP In-Charge</h4>
                 <p class="earlier-org">KB Estate Builders and Developers</p>
               </article>
 
               <article class="earlier-card card">
-                <span class="mono earlier-date">Jun 2013 – Jun 2014</span>
+                <div class="earlier-head">
+                  <div class="earlier-icon" aria-hidden="true">
+                    <!-- Community / Project Volunteer -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <span class="mono earlier-date">Jun 2013 – Jun 2014</span>
+                </div>
                 <h4>Project Volunteer</h4>
                 <p class="earlier-org">Chinmaya Mission</p>
               </article>
@@ -1064,6 +1119,31 @@
           </div>
         </div>
 
+        <!-- Interactive "Production Proof" Skill Spotlight Bar -->
+        <div class="stack-spotlight card" id="stack-spotlight" aria-live="polite">
+          <div class="stack-spotlight-main">
+            <div class="stack-spotlight-badge-row">
+              <span class="stack-spotlight-eyebrow mono">Production Proof</span>
+              <span class="stack-spotlight-skill mono" id="stack-spotlight-skill">BERT</span>
+            </div>
+            <p class="stack-spotlight-text" id="stack-spotlight-text">
+              Fine-tuned BERT sequence classification models at Ketto for demographic &amp; community inference: -30% communication fatigue &amp; +18% sales conversion.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary stack-spotlight-cta"
+            id="stack-spotlight-cta"
+            data-project-id="bert-targeting"
+          >
+            <span>View Case Study</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
         <div class="stack-grid" id="stack-grid">
           <article class="stack-card card" data-stack-cat="languages">
             <div class="stack-card-head">
@@ -1071,13 +1151,13 @@
               <span class="mono stack-count">7</span>
             </div>
             <div class="stack-pills">
-              <span class="skill-pill skill-primary">Python</span>
-              <span class="skill-pill skill-primary">SQL</span>
-              <span class="skill-pill skill-primary">PostgreSQL</span>
-              <span class="skill-pill">pandas</span>
-              <span class="skill-pill">NumPy</span>
-              <span class="skill-pill">scikit-learn</span>
-              <span class="skill-pill">PyTorch / Hugging Face</span>
+              <button type="button" class="skill-pill skill-primary" data-skill="Python">Python</button>
+              <button type="button" class="skill-pill skill-primary" data-skill="SQL">SQL</button>
+              <button type="button" class="skill-pill skill-primary" data-skill="PostgreSQL">PostgreSQL</button>
+              <button type="button" class="skill-pill" data-skill="pandas">pandas</button>
+              <button type="button" class="skill-pill" data-skill="NumPy">NumPy</button>
+              <button type="button" class="skill-pill" data-skill="scikit-learn">scikit-learn</button>
+              <button type="button" class="skill-pill" data-skill="PyTorch / Hugging Face">PyTorch / Hugging Face</button>
             </div>
           </article>
 
@@ -1087,13 +1167,13 @@
               <span class="mono stack-count">7</span>
             </div>
             <div class="stack-pills">
-              <span class="skill-pill">Prompt Engineering</span>
-              <span class="skill-pill">LLM Integration</span>
-              <span class="skill-pill">Text-to-SQL Pipelines</span>
-              <span class="skill-pill">Claude</span>
-              <span class="skill-pill">ChatGPT / OpenAI APIs</span>
-              <span class="skill-pill">Streamlit</span>
-              <span class="skill-pill">Dynamic Few-Shot Prompting</span>
+              <button type="button" class="skill-pill" data-skill="Prompt Engineering">Prompt Engineering</button>
+              <button type="button" class="skill-pill" data-skill="LLM Integration">LLM Integration</button>
+              <button type="button" class="skill-pill" data-skill="Text-to-SQL Pipelines">Text-to-SQL Pipelines</button>
+              <button type="button" class="skill-pill" data-skill="Claude">Claude</button>
+              <button type="button" class="skill-pill" data-skill="ChatGPT / OpenAI APIs">ChatGPT / OpenAI APIs</button>
+              <button type="button" class="skill-pill" data-skill="Streamlit">Streamlit</button>
+              <button type="button" class="skill-pill" data-skill="Dynamic Few-Shot Prompting">Dynamic Few-Shot Prompting</button>
             </div>
           </article>
 
@@ -1103,13 +1183,13 @@
               <span class="mono stack-count">7</span>
             </div>
             <div class="stack-pills">
-              <span class="skill-pill">BERT</span>
-              <span class="skill-pill">Transformer Models</span>
-              <span class="skill-pill">Cohort Modeling</span>
-              <span class="skill-pill">Feature Engineering</span>
-              <span class="skill-pill">Supervised Learning</span>
-              <span class="skill-pill">Predictive Modeling</span>
-              <span class="skill-pill">Time-Series Analysis</span>
+              <button type="button" class="skill-pill is-selected" data-skill="BERT">BERT</button>
+              <button type="button" class="skill-pill" data-skill="Transformer Models">Transformer Models</button>
+              <button type="button" class="skill-pill" data-skill="Cohort Modeling">Cohort Modeling</button>
+              <button type="button" class="skill-pill" data-skill="Feature Engineering">Feature Engineering</button>
+              <button type="button" class="skill-pill" data-skill="Supervised Learning">Supervised Learning</button>
+              <button type="button" class="skill-pill" data-skill="Predictive Modeling">Predictive Modeling</button>
+              <button type="button" class="skill-pill" data-skill="Time-Series Analysis">Time-Series Analysis</button>
             </div>
           </article>
 
@@ -1119,11 +1199,11 @@
               <span class="mono stack-count">5</span>
             </div>
             <div class="stack-pills">
-              <span class="skill-pill">Google Meridian MMM</span>
-              <span class="skill-pill">Causal Inference</span>
-              <span class="skill-pill">A/B Testing &amp; Experimentation</span>
-              <span class="skill-pill">Hypothesis Testing</span>
-              <span class="skill-pill">Marketing Attribution</span>
+              <button type="button" class="skill-pill" data-skill="Google Meridian MMM">Google Meridian MMM</button>
+              <button type="button" class="skill-pill" data-skill="Causal Inference">Causal Inference</button>
+              <button type="button" class="skill-pill" data-skill="A/B Testing & Experimentation">A/B Testing &amp; Experimentation</button>
+              <button type="button" class="skill-pill" data-skill="Hypothesis Testing">Hypothesis Testing</button>
+              <button type="button" class="skill-pill" data-skill="Marketing Attribution">Marketing Attribution</button>
             </div>
           </article>
 
@@ -1133,10 +1213,10 @@
               <span class="mono stack-count">4</span>
             </div>
             <div class="stack-pills">
-              <span class="skill-pill">Snowflake</span>
-              <span class="skill-pill">dbt</span>
-              <span class="skill-pill">AWS (SageMaker, Redshift, Lambda, S3, Stitch)</span>
-              <span class="skill-pill">Semantic Abstraction Layers</span>
+              <button type="button" class="skill-pill" data-skill="Snowflake">Snowflake</button>
+              <button type="button" class="skill-pill" data-skill="dbt">dbt</button>
+              <button type="button" class="skill-pill" data-skill="AWS (SageMaker, Redshift, Lambda, S3, Stitch)">AWS (SageMaker, Redshift, Lambda, S3, Stitch)</button>
+              <button type="button" class="skill-pill" data-skill="Semantic Abstraction Layers">Semantic Abstraction Layers</button>
             </div>
           </article>
 
@@ -1146,14 +1226,14 @@
               <span class="mono stack-count">8</span>
             </div>
             <div class="stack-pills">
-              <span class="skill-pill">User Segmentation</span>
-              <span class="skill-pill">Funnel Analytics</span>
-              <span class="skill-pill">Cohort Analysis</span>
-              <span class="skill-pill">Retention Modeling</span>
-              <span class="skill-pill">Tableau</span>
-              <span class="skill-pill">Metabase</span>
-              <span class="skill-pill">MS Excel</span>
-              <span class="skill-pill">Real-time Dashboard Analytics</span>
+              <button type="button" class="skill-pill" data-skill="User Segmentation">User Segmentation</button>
+              <button type="button" class="skill-pill" data-skill="Funnel Analytics">Funnel Analytics</button>
+              <button type="button" class="skill-pill" data-skill="Cohort Analysis">Cohort Analysis</button>
+              <button type="button" class="skill-pill" data-skill="Retention Modeling">Retention Modeling</button>
+              <button type="button" class="skill-pill" data-skill="Tableau">Tableau</button>
+              <button type="button" class="skill-pill" data-skill="Metabase">Metabase</button>
+              <button type="button" class="skill-pill" data-skill="MS Excel">MS Excel</button>
+              <button type="button" class="skill-pill" data-skill="Real-time Dashboard Analytics">Real-time Dashboard Analytics</button>
             </div>
           </article>
         </div>
@@ -1241,7 +1321,14 @@
           <!-- Clean Mailto Message Composer -->
           <form class="composer-card card" id="mailto-composer" novalidate>
             <h3>Quick Message Composer</h3>
-            <p class="composer-sub">Compose a note and launch your default email client pre-filled to Rahul.</p>
+            <p class="composer-sub">Select a topic chip to pre-fill, or write your own note to launch your email client.</p>
+
+            <div class="intent-chips" role="group" aria-label="Quick-select inquiry topic">
+              <button type="button" class="intent-chip" data-intent="ds">Data Scientist Role</button>
+              <button type="button" class="intent-chip" data-intent="genai">Applied AI / LLM Lead</button>
+              <button type="button" class="intent-chip" data-intent="manager">Analytics Manager</button>
+              <button type="button" class="intent-chip" data-intent="intro">Quick Intro</button>
+            </div>
 
             <div class="form-row">
               <div class="form-group">
