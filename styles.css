@@ -614,6 +614,8 @@ button {
 }
 
 .kpi-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -622,10 +624,326 @@ button {
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.kpi-card:hover {
-  transform: translateY(-3px);
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at 80% 25%, var(--accent-soft), transparent 72%);
+  transition: opacity 0.32s ease;
+  z-index: 0;
+}
+
+.kpi-card.kpi-fx-plus::after,
+.kpi-card.kpi-fx-arrows::after,
+.kpi-card.kpi-fx-stars::after {
+  background: radial-gradient(220px circle at 80% 25%, var(--sand-soft), transparent 72%);
+}
+
+.kpi-card:hover,
+.kpi-card:focus-within {
+  transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    0 0 0 1px var(--accent-border),
+    0 10px 28px rgba(45, 106, 95, 0.18),
+    var(--shadow-md);
+}
+
+[data-theme="dark"] .kpi-card:hover,
+[data-theme="dark"] .kpi-card:focus-within {
+  box-shadow:
+    0 0 0 1px var(--accent-border),
+    0 10px 30px rgba(104, 176, 160, 0.22),
+    var(--shadow-md);
+}
+
+.kpi-card.kpi-fx-plus:hover,
+.kpi-card.kpi-fx-plus:focus-within,
+.kpi-card.kpi-fx-arrows:hover,
+.kpi-card.kpi-fx-arrows:focus-within,
+.kpi-card.kpi-fx-stars:hover,
+.kpi-card.kpi-fx-stars:focus-within {
+  border-color: var(--sand);
+  box-shadow:
+    0 0 0 1px rgba(184, 125, 75, 0.32),
+    0 10px 28px rgba(184, 125, 75, 0.18),
+    var(--shadow-md);
+}
+
+.kpi-card:hover::after,
+.kpi-card:focus-within::after {
+  opacity: 1;
+}
+
+.kpi-bg-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.14;
+  color: var(--accent);
+  transition: opacity 0.32s ease;
+}
+
+.kpi-fx-plus .kpi-bg-fx,
+.kpi-fx-arrows .kpi-bg-fx,
+.kpi-fx-stars .kpi-bg-fx {
+  color: var(--sand);
+}
+
+.kpi-card:hover .kpi-bg-fx,
+.kpi-card:focus-within .kpi-bg-fx {
+  opacity: 0.42;
+}
+
+.kpi-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* 1. Fast Car & Speed Streaks */
+.fx-car-svg {
+  position: absolute;
+  right: -12px;
+  bottom: 4px;
+  width: 175px;
+  height: auto;
+}
+
+.fx-car-svg .car-body {
+  transform: translateX(-18px);
+}
+
+.fx-car-svg .speed-line {
+  stroke-dasharray: 44 26;
+  stroke-dashoffset: 70;
+}
+
+@keyframes carZoom {
+  0% { transform: translateX(-95px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(70px); opacity: 0; }
+}
+
+@keyframes speedStreak {
+  0% { stroke-dashoffset: 70; opacity: 0.25; }
+  50% { opacity: 0.95; }
+  100% { stroke-dashoffset: -70; opacity: 0.25; }
+}
+
+.kpi-fx-car:hover .car-body,
+.kpi-fx-car:focus-within .car-body {
+  animation: carZoom 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.kpi-fx-car:hover .speed-line,
+.kpi-fx-car:focus-within .speed-line {
+  animation: speedStreak 0.9s linear infinite;
+}
+
+.kpi-fx-car:hover .sl-2,
+.kpi-fx-car:focus-within .sl-2 { animation-delay: 0.18s; }
+.kpi-fx-car:hover .sl-3,
+.kpi-fx-car:focus-within .sl-3 { animation-delay: 0.36s; }
+
+/* 2. Glowing Green Status LEDs */
+.led-cluster {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  gap: 8px;
+}
+
+.led-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #2EB872;
+  box-shadow: 0 0 8px rgba(46, 184, 114, 0.55);
+  opacity: 0.45;
+}
+
+@keyframes ledPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.35; box-shadow: 0 0 4px rgba(46, 184, 114, 0.3); }
+  45% { transform: scale(1.22); opacity: 1; box-shadow: 0 0 14px rgba(46, 184, 114, 0.95); }
+}
+
+.kpi-fx-leds:hover .led-dot,
+.kpi-fx-leds:focus-within .led-dot {
+  animation: ledPulse 1.5s ease-in-out infinite;
+}
+
+.kpi-fx-leds .led-2 { animation-delay: 0.2s !important; }
+.kpi-fx-leds .led-3 { animation-delay: 0.4s !important; }
+.kpi-fx-leds .led-4 { animation-delay: 0.6s !important; }
+.kpi-fx-leds .led-5 { animation-delay: 0.8s !important; }
+.kpi-fx-leds .led-6 { animation-delay: 1s !important; }
+
+/* 3. Diagnostic Radar Pulse & Telemetry Wave */
+.fx-radar-svg {
+  position: absolute;
+  right: -8px;
+  top: 4px;
+  width: 155px;
+  height: auto;
+}
+
+.fx-radar-svg .radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.4;
+}
+
+.fx-radar-svg .radar-wave {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 0;
+}
+
+@keyframes radarPing {
+  0% { transform: scale(0.75); opacity: 0.85; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes waveSweep {
+  0% { stroke-dashoffset: 160; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.kpi-fx-radar:hover .radar-ring,
+.kpi-fx-radar:focus-within .radar-ring {
+  animation: radarPing 1.8s ease-out infinite;
+}
+
+.kpi-fx-radar .rr-2 { animation-delay: 0.45s !important; }
+.kpi-fx-radar .rr-3 { animation-delay: 0.9s !important; }
+
+.kpi-fx-radar:hover .radar-wave,
+.kpi-fx-radar:focus-within .radar-wave {
+  animation: waveSweep 1.35s ease-in-out infinite;
+}
+
+/* 4. Floating + + + Signs */
+.fx-plus {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.45;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.fp-1 { right: 20px; bottom: 14px; font-size: 1.5rem; }
+.fp-2 { right: 54px; bottom: 28px; font-size: 1.1rem; }
+.fp-3 { right: 34px; bottom: 52px; font-size: 1.3rem; }
+.fp-4 { right: 76px; bottom: 12px; font-size: 0.95rem; }
+.fp-5 { right: 12px; bottom: 64px; font-size: 1.05rem; }
+
+@keyframes floatRise {
+  0% { transform: translateY(10px) scale(0.9); opacity: 0.15; }
+  50% { opacity: 0.95; }
+  100% { transform: translateY(-22px) scale(1.12); opacity: 0.15; }
+}
+
+.kpi-fx-plus:hover .fx-plus,
+.kpi-fx-plus:focus-within .fx-plus {
+  animation: floatRise 1.9s ease-in-out infinite;
+}
+
+.kpi-fx-plus .fp-2 { animation-delay: 0.35s !important; }
+.kpi-fx-plus .fp-3 { animation-delay: 0.7s !important; }
+.kpi-fx-plus .fp-4 { animation-delay: 1.05s !important; }
+.kpi-fx-plus .fp-5 { animation-delay: 1.35s !important; }
+
+/* 5. Rising Upward Arrows */
+.fx-arrow {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.45;
+}
+
+.fa-1 { right: 18px; bottom: 10px; font-size: 1.5rem; }
+.fa-2 { right: 44px; bottom: 22px; font-size: 1.2rem; }
+.fa-3 { right: 70px; bottom: 12px; font-size: 1rem; }
+.fa-4 { right: 28px; bottom: 48px; font-size: 1.15rem; }
+.fa-5 { right: 58px; bottom: 52px; font-size: 0.95rem; }
+
+@keyframes arrowAscend {
+  0% { transform: translateY(14px); opacity: 0.1; }
+  45% { opacity: 0.95; }
+  100% { transform: translateY(-26px); opacity: 0.1; }
+}
+
+.kpi-fx-arrows:hover .fx-arrow,
+.kpi-fx-arrows:focus-within .fx-arrow {
+  animation: arrowAscend 1.65s ease-out infinite;
+}
+
+.kpi-fx-arrows .fa-2 { animation-delay: 0.3s !important; }
+.kpi-fx-arrows .fa-3 { animation-delay: 0.6s !important; }
+.kpi-fx-arrows .fa-4 { animation-delay: 0.9s !important; }
+.kpi-fx-arrows .fa-5 { animation-delay: 1.2s !important; }
+
+/* 6. Twinkling Milestone Stars & Trophy Shimmer */
+.fx-stars-svg {
+  position: absolute;
+  right: 2px;
+  top: 4px;
+  width: 155px;
+  height: auto;
+}
+
+.fx-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
+}
+
+@keyframes trophyGlowPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; filter: drop-shadow(0 0 6px currentColor); }
+}
+
+.kpi-fx-stars:hover .fx-star,
+.kpi-fx-stars:focus-within .fx-star {
+  animation: starTwinkle 1.6s ease-in-out infinite;
+}
+
+.kpi-fx-stars .fs-2 { animation-delay: 0.35s !important; }
+.kpi-fx-stars .fs-3 { animation-delay: 0.7s !important; }
+.kpi-fx-stars .fs-4 { animation-delay: 1.05s !important; }
+
+.kpi-fx-stars:hover .fx-trophy-silhouette,
+.kpi-fx-stars:focus-within .fx-trophy-silhouette {
+  animation: trophyGlowPulse 2s ease-in-out infinite;
+}
+
+/* Mobile / Touch: subtle live ambient KPI background animations */
+@media (hover: none), (pointer: coarse) {
+  .kpi-bg-fx {
+    opacity: 0.24;
+  }
+
+  .kpi-fx-car .car-body { animation: carZoom 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .kpi-fx-car .speed-line { animation: speedStreak 1.8s linear infinite; }
+  .kpi-fx-leds .led-dot { animation: ledPulse 2.4s ease-in-out infinite; }
+  .kpi-fx-radar .radar-ring { animation: radarPing 2.8s ease-out infinite; }
+  .kpi-fx-radar .radar-wave { animation: waveSweep 2.4s ease-in-out infinite; }
+  .kpi-fx-plus .fx-plus { animation: floatRise 3s ease-in-out infinite; }
+  .kpi-fx-arrows .fx-arrow { animation: arrowAscend 2.8s ease-out infinite; }
+  .kpi-fx-stars .fx-star { animation: starTwinkle 2.6s ease-in-out infinite; }
 }
 
 .kpi-value {
@@ -1031,6 +1349,11 @@ button {
   scrollbar-width: none;
 }
 
+.projects-carousel.is-auto-scrolling {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
 .projects-carousel::-webkit-scrollbar {
   display: none;
 }
@@ -1161,8 +1484,226 @@ button {
 .project-summary {
   font-size: 0.92rem;
   color: var(--text-secondary);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   flex-grow: 1;
+}
+
+/* Custom SVG Chart / Plot Visualization on Every Project Card */
+.project-viz {
+  position: relative;
+  padding: 10px 12px 8px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.project-card:hover .project-viz {
+  border-color: var(--accent-border);
+  background-color: var(--surface-sage);
+}
+
+.viz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.viz-title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.viz-stat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.viz-lift .viz-stat,
+.viz-roas .viz-stat {
+  color: var(--sand);
+}
+
+.viz-svg {
+  display: block;
+  width: 100%;
+  height: 54px;
+  overflow: visible;
+}
+
+.viz-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-secondary);
+}
+
+.viz-label-accent {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+
+.viz-bar-track,
+.viz-bar-muted {
+  fill: var(--border);
+}
+
+.viz-bar-before {
+  fill: var(--text-secondary);
+  opacity: 0.38;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.viz-bar-after,
+.viz-bar-accent {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.viz-bar-sand {
+  fill: var(--sand);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.viz-grid-line {
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 4;
+}
+
+.viz-wave-bg,
+.viz-line-track {
+  stroke: var(--border-strong);
+}
+
+.viz-wave-sweep,
+.viz-line-draw {
+  stroke: var(--accent);
+  stroke-dasharray: 290;
+  stroke-dashoffset: 0;
+}
+
+.viz-roas .viz-line-draw {
+  stroke: var(--sand);
+}
+
+.viz-anomaly-node,
+.viz-endpoint-dot {
+  fill: var(--sand);
+}
+
+.viz-anomaly-ring,
+.viz-endpoint-glow {
+  fill: none;
+  stroke: var(--sand);
+  stroke-width: 1.8;
+  opacity: 0.4;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.viz-endpoint-dot,
+.viz-endpoint-glow {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.viz-endpoint-glow {
+  fill: none;
+}
+
+.viz-curve-node {
+  fill: var(--sand);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.viz-spark-bar {
+  fill: var(--accent);
+  opacity: 0.78;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.viz-spark-bar.sb-6,
+.viz-spark-bar.sb-7 {
+  fill: var(--sand);
+  opacity: 0.92;
+}
+
+@keyframes vizBarGrow {
+  0% { transform: scaleX(0.35); opacity: 0.6; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes vizPathDraw {
+  0% { stroke-dashoffset: 290; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes vizNodePulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.75; }
+  50% { transform: scale(1.45); opacity: 0.15; }
+}
+
+@keyframes vizSparkBounce {
+  0%, 100% { transform: scaleY(0.75); }
+  50% { transform: scaleY(1.06); }
+}
+
+.project-card:hover .viz-bar-anim {
+  animation: vizBarGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.project-card:hover .viz-wave-sweep,
+.project-card:hover .viz-line-draw {
+  animation: vizPathDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.project-card:hover .viz-anomaly-ring,
+.project-card:hover .viz-endpoint-glow {
+  animation: vizNodePulse 1.4s ease-out infinite;
+}
+
+.project-card:hover .viz-curve-node {
+  animation: vizNodePulse 1.5s ease-in-out infinite;
+}
+
+.project-card:hover .cn-2 { animation-delay: 0.18s; }
+.project-card:hover .cn-3 { animation-delay: 0.36s; }
+.project-card:hover .cn-4 { animation-delay: 0.54s; }
+
+.project-card:hover .viz-spark-bar {
+  animation: vizSparkBounce 0.9s ease-in-out infinite;
+}
+
+.project-card:hover .sb-2 { animation-delay: 0.08s; }
+.project-card:hover .sb-3 { animation-delay: 0.16s; }
+.project-card:hover .sb-4 { animation-delay: 0.24s; }
+.project-card:hover .sb-5 { animation-delay: 0.32s; }
+.project-card:hover .sb-6 { animation-delay: 0.4s; }
+.project-card:hover .sb-7 { animation-delay: 0.48s; }
+
+@media (hover: none), (pointer: coarse) {
+  .viz-anomaly-ring,
+  .viz-endpoint-glow {
+    animation: vizNodePulse 2.4s ease-out infinite;
+  }
+
+  .viz-spark-bar {
+    animation: vizSparkBounce 2.2s ease-in-out infinite;
+  }
 }
 
 .project-stack {
@@ -1437,21 +1978,132 @@ button {
 }
 
 /* ==========================================================================
-   Education Section
+   Education Section — Fanning Deck & 3D Flip Cards
    ========================================================================== */
 .education-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
 .edu-card {
-  padding: 24px;
+  position: relative;
+  min-height: 218px;
+  perspective: 1100px;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.08s linear;
+  will-change: transform;
+  z-index: calc(6 - var(--edu-idx, 0));
 }
 
-.edu-card:hover {
-  transform: translateY(-3px);
+.edu-card:nth-child(1) { --edu-idx: 0; }
+.edu-card:nth-child(2) { --edu-idx: 1; }
+.edu-card:nth-child(3) { --edu-idx: 2; }
+.edu-card:nth-child(4) { --edu-idx: 3; }
+.edu-card:nth-child(5) { --edu-idx: 4; }
+
+.edu-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.edu-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 218px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .edu-card:hover .edu-card-inner,
+  .edu-card:focus-within .edu-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.edu-card.is-flipped .edu-card-inner {
+  transform: rotateY(180deg);
+}
+
+.edu-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-face-front {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(155deg, var(--surface) 0%, var(--surface-sage) 100%);
+}
+
+.edu-card:hover .edu-face-front,
+.edu-card:focus-within .edu-face-front {
   border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.edu-front-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.edu-front-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.edu-front-title {
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.edu-flip-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+}
+
+.edu-flip-hint .hint-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .edu-flip-hint .hint-hover {
+    display: none;
+  }
+
+  .edu-flip-hint .hint-touch {
+    display: inline;
+  }
+}
+
+.edu-face-back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  border-color: var(--accent-border);
   box-shadow: var(--shadow-md);
 }
 
@@ -1460,7 +2112,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .edu-date {
@@ -1478,14 +2130,14 @@ button {
 }
 
 .edu-degree {
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.35;
   margin-bottom: 8px;
 }
 
 .edu-school {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
   margin-bottom: 0;
 }
@@ -1996,8 +2648,14 @@ button {
   .award-milestone .trophy-svg-wrap,
   .award-milestone .trophy-svg-wrap::after,
   .award-milestone .trophy-ring,
-  .award-milestone .sparkle {
+  .award-milestone .sparkle,
+  .kpi-bg-fx *,
+  .project-viz * {
     animation: none !important;
+  }
+
+  .edu-card {
+    transform: none !important;
   }
 
   .cursor-glow,
@@ -2067,5 +2725,24 @@ button {
 
   .accordion-panel[hidden] {
     display: block !important;
+  }
+
+  .edu-card {
+    transform: none !important;
+    min-height: auto;
+  }
+
+  .edu-card-inner {
+    min-height: auto;
+    transform: none !important;
+  }
+
+  .edu-face-front {
+    display: none !important;
+  }
+
+  .edu-face-back {
+    position: relative;
+    transform: none !important;
   }
 }
